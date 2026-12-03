@@ -1,0 +1,89 @@
+/*
+ * RMCL design-system tokens (redesign).
+ * Brand: navy #112755, sky #3BB1D9, mid #2B78B8 (from the logo). Cobalt #2E5FAA is the
+ * logo's deepest tile. Neutrals carry a slight blue bias so they sit with the brand.
+ * Fonts come from next/font variables set in app/preview/layout.tsx:
+ *   --font-barlow (text), --font-barlow-semi (display, matches the logo's DIN-style lettering),
+ *   --font-source-serif (long-form reading in reports).
+ */
+@theme inline {
+  --color-rm-navy: #112755;
+  --color-rm-ink: #0b1a3a;
+  --color-rm-deep: #0a1838;
+  --color-rm-sky: #3bb1d9;
+  --color-rm-mid: #2b78b8;
+  --color-rm-cobalt: #2e5faa;
+  --color-rm-link: #1f6fa6;
+  --color-rm-paper: #f6f8fb;
+  --color-rm-mist: #eaf0f7;
+  --color-rm-line: #d9e1ee;
+  --color-rm-mute: #4d5b75;
+  --color-rm-soft: #8a98b2;
+  --color-rm-on-navy: #c9d6ec;
+  --color-rm-navy-line: #2a4580;
+
+  --font-rm-sans: var(--font-barlow), "Segoe UI", system-ui, sans-serif;
+  --font-rm-display: var(--font-barlow-semi), var(--font-barlow), "Arial Narrow", sans-serif;
+  --font-rm-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
+
+  /* Type scale: major third (1.25) on a 17px body. */
+  --text-rm-xs: 0.8125rem;
+  --text-rm-sm: 0.9375rem;
+  --text-rm-base: 1.0625rem;
+  --text-rm-lg: 1.25rem;
+  --text-rm-xl: 1.5625rem;
+  --text-rm-2xl: 1.953rem;
+  --text-rm-3xl: 2.441rem;
+  --text-rm-4xl: 3.052rem;
+  --text-rm-5xl: 3.815rem;
+  --text-rm-6xl: 4.768rem;
+
+  --ease-rm-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Shared preview primitives. Scoped to .rm so the legacy pages are untouched. */
+@layer components {
+  .rm {
+    font-family: var(--font-rm-sans);
+    color: var(--color-rm-ink);
+    background: var(--color-rm-paper);
+    font-size: var(--text-rm-base);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "kern", "liga";
+  }
+  .rm ::selection { background: var(--color-rm-sky); color: var(--color-rm-deep); }
+  .rm :focus-visible { outline: 3px solid var(--color-rm-sky); outline-offset: 3px; border-radius: 2px; }
+  .rm h1, .rm h2, .rm h3, .rm h4 { font-family: var(--font-rm-display); text-wrap: balance; letter-spacing: -0.01em; }
+  .rm p { text-wrap: pretty; }
+  .rm .tnum { font-variant-numeric: tabular-nums; }
+
+  /* The logo's three sky-blue rules, used as the one recurring ornament. */
+  .rm-rules { display: grid; gap: 4px; }
+  .rm-rules > span { display: block; height: 3px; background: var(--color-rm-sky); }
+
+  /* Links that draw their underline on hover. */
+  .rm-link {
+    color: var(--color-rm-link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 160ms var(--ease-rm-out), color 160ms var(--ease-rm-out);
+  }
+  .rm-link:hover { color: var(--color-rm-navy); text-decoration-thickness: 2px; }
+
+  .rm-skip {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--color-rm-navy); color: #fff; padding: 10px 16px; border-radius: 4px; font-weight: 600;
+  }
+  .rm-skip:focus { top: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rm *, .rm *::before, .rm *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

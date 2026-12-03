@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
-import Script from 'next/script'
+import SiteChrome from '../components/blocks/site-chrome'
 import { Inter } from 'next/font/google'
 import './globals.css'
 
@@ -282,32 +282,35 @@ export default function RootLayout({
       className={`${inter.className} scroll-smooth scroll-pt-28 md:scroll-pt-32`}
     >
       <body style={{ margin: 0, padding: 0 }}>
-        <Script
+        {/* Plain JSON-LD in the server HTML so every crawler (not only JS-rendering ones) reads it. */}
+        <script
           id="rmcl-organization-jsonld"
           type="application/ld+json"
-          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd),
+            __html: JSON.stringify(organizationJsonLd).replace(/</g, '\\u003c'),
           }}
         />
 
-        <Script
+        <script
           id="rmcl-website-jsonld"
           type="application/ld+json"
-          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(websiteJsonLd),
+            __html: JSON.stringify(websiteJsonLd).replace(/</g, '\\u003c'),
           }}
         />
 
         <GoogleAnalytics />
         <PerfErrorFilter />
-        <Navigation />
+        <SiteChrome>
+          <Navigation />
+        </SiteChrome>
 
         {children}
 
-        <Footer />
-        <GoToTopButton />
+        <SiteChrome>
+          <Footer />
+          <GoToTopButton />
+        </SiteChrome>
       </body>
     </html>
   )

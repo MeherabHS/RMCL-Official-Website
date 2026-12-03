@@ -1,6 +1,8 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+/* Redesign design-system tokens (rm-* colours, fonts, type scale). */
+@import "./rmcl-tokens.css";
+/* Legacy v3 theme (shadcn tokens, brand colours) kept while old pages still exist. */
+@config "../tailwind.config.js";
 
 /* ── RMCL Entrance Animations ─────────────────────────────────────────── */
 @keyframes rmcl-fade-up {
