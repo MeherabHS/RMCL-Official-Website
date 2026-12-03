@@ -1,0 +1,29 @@
+{
+  // Starts the RMCL site on http://localhost:3000 when this folder opens.
+  // First time only: VS Code asks "Allow automatic tasks?" — choose Allow.
+  // To view it inside VS Code: Ctrl+Shift+P -> "Simple Browser: Show" -> http://localhost:3000
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "RMCL: dev server",
+      "type": "shell",
+      "command": "npx next dev --webpack --hostname localhost --port 3000",
+      "options": {
+        "env": { "NODE_ENV": "development" }
+      },
+      "isBackground": true,
+      "runOptions": { "runOn": "folderOpen" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": {
+        "owner": "nextjs",
+        "pattern": { "regexp": "^x^" },
+        "background": {
+          "activesBegin": "Next\\.js",
+          "beginsPattern": "Next\\.js",
+          "endsPattern": "Ready in"
+        }
+      },
+      "group": { "kind": "build", "isDefault": true }
+    }
+  ]
+}

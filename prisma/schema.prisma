@@ -1,0 +1,66 @@
+// Prisma schema for RMCL Admin CMS
+// PostgreSQL database
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model AboutItem {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  image       String
+  slug        String   @unique
+  order       Int
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([published, order])
+}
+
+model InsightPost {
+  id        String   @id @default(cuid())
+  title     String
+  summary   String
+  content   String
+  image     String
+  slug      String   @unique
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([published, createdAt(sort: Desc)])
+}
+
+model TeamMember {
+  id          String   @id @default(cuid())
+  name        String
+  role        String
+  department  String
+  profileTag  String?
+  imageUrl    String   @default("")
+  bio         String   @default("")
+  // Expertise stored as newline-separated string for simplicity (no join table needed)
+  expertise   String   @default("")
+  linkedinUrl String?
+  email       String?
+  phone       String?
+  sortOrder   Int      @default(0)
+  featured    Boolean  @default(false)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([active, sortOrder])
+}
+
+model CmsSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}

@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── RMCL Entrance Animations ─────────────────────────────────────────── */
+@keyframes rmcl-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rmcl-slide-down {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rmcl-scale-x {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes rmcl-scroll-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+@keyframes rmcl-pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.rmcl-reveal {
+  animation: rmcl-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rmcl-slide-down {
+  animation: rmcl-slide-down 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rmcl-line-reveal {
+  transform-origin: left;
+  animation: rmcl-scale-x 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rmcl-scroll-bounce {
+  animation: rmcl-scroll-bounce 1.8s ease-in-out infinite;
+}
+
+.rmcl-pulse-dot {
+  animation: rmcl-pulse-dot 2s ease-in-out infinite;
+}
+
+/* Page enter transition — fast fade, no layout shift */
+@keyframes rmcl-page-enter {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.rmcl-page-enter {
+  animation: rmcl-page-enter 0.18s ease-out both;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+        "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
+        "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+        monospace;
+}
+
+.App {
+    text-align: center;
+}
+
+.App-logo {
+    height: 40vmin;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .App-logo {
+        animation: App-logo-spin infinite 20s linear;
+    }
+}
+
+.App-header {
+    background-color: #0f0f10;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(10px + 2vmin);
+    color: white;
+}
+
+.App-link {
+    color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+
+@layer base {
+  :root {
+        /* Institutional Blue Theme - RMCL Globe Colors */
+        --background: 0 0% 100%;              /* White */
+        --foreground: 221 66% 20%;            /* #112755 - Deep Blue for text */
+        --card: 0 0% 100%;                    /* White cards */
+        --card-foreground: 221 66% 20%;       /* #112755 */
+        --popover: 0 0% 100%;
+        --popover-foreground: 221 66% 20%;
+        --primary: 221 66% 20%;               /* #112755 - Main brand color */
+        --primary-foreground: 0 0% 100%;      /* White text on primary */
+        --secondary: 195 68% 54%;             /* #3BB1D9 - Sky Blue accent */
+        --secondary-foreground: 0 0% 100%;    /* White text on secondary */
+        --muted: 210 40% 96.1%;               /* Light grey for muted elements */
+        --muted-foreground: 221 66% 35%;      /* Lighter blue for muted text */
+        --accent: 207 63% 45%;                /* #2B78B8 - Mid-tone blue */
+        --accent-foreground: 0 0% 100%;       /* White text on accent */
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 210 40% 98%;
+        --border: 221 66% 90%;                /* Very light blue for borders */
+        --input: 221 66% 95%;                 /* Very light blue for inputs */
+        --ring: 195 68% 54%;                  /* Sky blue for focus rings */
+        --chart-1: 195 68% 54%;               /* Sky blue */
+        --chart-2: 207 63% 45%;               /* Mid blue */
+        --chart-3: 221 66% 20%;               /* Deep blue */
+        --chart-4: 195 68% 64%;               /* Lighter sky blue */
+        --chart-5: 207 63% 35%;               /* Darker mid blue */
+        --radius: 0.5rem;
+        --sidebar-background: 0 0% 98%;
+        --sidebar-foreground: 221 66% 20%;
+        --sidebar-primary: 221 66% 20%;
+        --sidebar-primary-foreground: 0 0% 98%;
+        --sidebar-accent: 195 68% 54%;
+        --sidebar-accent-foreground: 0 0% 100%;
+        --sidebar-border: 221 66% 90%;
+        --sidebar-ring: 195 68% 54%;
+    }
+  .dark {
+        /* Dark mode using institutional blues (optional) */
+        --background: 221 66% 10%;            /* Very dark blue */
+        --foreground: 0 0% 98%;               /* Near white */
+        --card: 221 66% 12%;
+        --card-foreground: 0 0% 98%;
+        --popover: 221 66% 12%;
+        --popover-foreground: 0 0% 98%;
+        --primary: 195 68% 54%;               /* Sky blue as primary in dark */
+        --primary-foreground: 221 66% 10%;
+        --secondary: 207 63% 45%;             /* Mid blue */
+        --secondary-foreground: 0 0% 98%;
+        --muted: 221 66% 15%;
+        --muted-foreground: 195 68% 70%;
+        --accent: 195 68% 54%;                /* Sky blue */
+        --accent-foreground: 221 66% 10%;
+        --destructive: 0 62.8% 30.6%;
+        --destructive-foreground: 210 40% 98%;
+        --border: 221 66% 25%;
+        --input: 221 66% 25%;
+        --ring: 195 68% 54%;
+        --chart-1: 195 68% 54%;
+        --chart-2: 207 63% 45%;
+        --chart-3: 221 66% 80%;
+        --chart-4: 195 68% 64%;
+        --chart-5: 207 63% 55%;
+        --sidebar-background: 221 66% 10%;
+        --sidebar-foreground: 195 68% 90%;
+        --sidebar-primary: 195 68% 54%;
+        --sidebar-primary-foreground: 0 0% 100%;
+        --sidebar-accent: 221 66% 15%;
+        --sidebar-accent-foreground: 195 68% 90%;
+        --sidebar-border: 221 66% 20%;
+        --sidebar-ring: 195 68% 54%;
+    }
+}
+
+
+
+@layer base {
+  * {
+    @apply border-border;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+}

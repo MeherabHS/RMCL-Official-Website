@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# test output
+test-results/
+test_reports/
+playwright-report/
+
+# tool working folders
+.taste-skill/
+.impeccable/review/
+.impeccable/mocks/
+.unslop-anything/visits/
+
+# old nested repo copy
+RMCL-Website-main/
+
+# OS
+.DS_Store
+Thumbs.db

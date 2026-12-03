@@ -1,0 +1,13 @@
+{
+  // F5 -> "RMCL: debug server" runs the site with breakpoints in server code.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "RMCL: debug server",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npx next dev --webpack --hostname localhost --port 3000",
+      "env": { "NODE_ENV": "development" }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Uploaded images directory
+# Files in this directory are managed by the RMCL Admin CMS
+# Do not commit uploaded files to version control
+*
+!.gitkeep
