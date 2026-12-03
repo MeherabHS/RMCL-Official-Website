@@ -1,0 +1,54 @@
+{
+  "enabledPlugins": {
+    "taste-skill@taste-skill": true,
+    "impeccable@impeccable": true,
+    "ui-ux-pro-max@ui-ux-pro-max-skill": true,
+    "unslop-anything@unslop-anything": true,
+    "claude-seo@agricidaniel-claude-seo": true,
+    "bencium-controlled-ux-designer@bencium-marketplace": true,
+    "bencium-innovative-ux-designer@bencium-marketplace": true,
+    "bencium-impact-designer@bencium-marketplace": true,
+    "design-audit@bencium-marketplace": true,
+    "typography@bencium-marketplace": true,
+    "design-qe@bencium-marketplace": true,
+    "bencium-aeo@bencium-marketplace": true
+  },
+  "extraKnownMarketplaces": {
+    "taste-skill": {
+      "source": {
+        "source": "github",
+        "repo": "Leonxlnx/taste-skill"
+      }
+    },
+    "impeccable": {
+      "source": {
+        "source": "github",
+        "repo": "pbakaus/impeccable"
+      }
+    },
+    "ui-ux-pro-max-skill": {
+      "source": {
+        "source": "github",
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
+      }
+    },
+    "unslop-anything": {
+      "source": {
+        "source": "github",
+        "repo": "erkamyaman/unslop-anything"
+      }
+    },
+    "agricidaniel-claude-seo": {
+      "source": {
+        "source": "github",
+        "repo": "AgriciDaniel/claude-seo"
+      }
+    },
+    "bencium-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "bencium/bencium-marketplace"
+      }
+    }
+  }
+}

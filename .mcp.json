@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "awwwards": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "awwwards-mcp"
+      ],
+      "env": {}
+    },
+    "kokonutui": {
+      "type": "http",
+      "url": "https://kokonutui.com/mcp"
+    },
+    "shadcn": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "shadcn@latest",
+        "mcp"
+      ],
+      "env": {}
+    }
+  }
+}
