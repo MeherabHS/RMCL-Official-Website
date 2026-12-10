@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { getAllCaseStudies, getCaseStudyBySlug } from '@/lib/case-studies-data'
 import { tone, type Tone } from '@/components/preview3/ui'
 import { P } from '@/components/preview3/photos'
 
@@ -47,3 +48,29 @@ export function ReportSection({
     </section>
   )
 }
+
+/**
+ * Round 3 search wording over the shared case-study data (the live pages keep theirs). The Krishok
+ * Smart Card is the name the government and press use; "Krishak" stays as the alternative spelling.
+ * URLs are unchanged so each page keeps its search history.
+ */
+const R3_WORDING: Record<string, { shortTitle: string; title: string; metadata: { title: string; description: string } }> = {
+  'krishak-smart-card-policy-technical-assistance': {
+    shortTitle: 'Krishok Smart Card: Policy & Technical Assistance',
+    title: 'Policy, Regulatory and Technical Assistance for the Krishok Smart Card (Krishak Smart Card)',
+    metadata: {
+      title: 'Krishok Smart Card Policy & Technical Assistance',
+      description:
+        'RMCL developed the National Krishok Smart Card (Krishak Card) Policy and operational framework for Bangladesh’s Ministry of Agriculture.',
+    },
+  },
+}
+
+/** A case study with its round 3 wording applied (titles and metadata only; everything else is the shared data). */
+export const r3CaseStudy = (slug: string) => {
+  const s = getCaseStudyBySlug(slug)
+  return s && { ...s, ...R3_WORDING[slug] }
+}
+
+/** Every case study, with round 3 wording, for listings (index page, homepage "Work", prev/next links). */
+export const r3CaseStudies = () => getAllCaseStudies().map((s) => ({ ...s, ...R3_WORDING[s.slug] }))

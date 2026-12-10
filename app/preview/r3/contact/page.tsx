@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { r3Meta } from '@/components/preview3/seo'
+import { FaqSection } from '@/components/preview3/faq'
+import { CONTACT_FAQS } from '@/components/preview3/pages/services/faqs'
 import ContactPage from '@/components/preview3/pages/contact/contact-page'
 import { JsonLd, ORG_ID, breadcrumbJsonLd } from '@/lib/jsonld'
 import { siteUrl } from '@/lib/seo'
@@ -20,6 +22,7 @@ export default function ContactPageR3() {
         ]}
       />
       <ContactPage />
+      <FaqSection faqs={CONTACT_FAQS} id="contact-faq" />
     </>
   )
 }

@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { r3Meta } from '@/components/preview3/seo'
+import { FaqSection } from '@/components/preview3/faq'
+import { TEAM_FAQS } from '@/components/preview3/pages/services/faqs'
 import TeamPage from '@/components/preview3/pages/team/team-page'
 import { HeroReveal } from '@/components/preview3/hero-reveal'
 import { getPublicTeam } from '@/lib/team-source'
@@ -41,6 +43,7 @@ export default async function TeamPageR3() {
         ]}
       />
       <TeamPage leads={leads} rest={rest} />
+      <FaqSection faqs={TEAM_FAQS} id="team-faq" />
     </>
   )
 }

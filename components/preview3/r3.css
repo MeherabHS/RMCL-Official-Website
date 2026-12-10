@@ -156,70 +156,8 @@
   @keyframes r3-reveal-zoom { to { transform: scale(60); } }
   @keyframes r3-reveal-done { to { visibility: hidden; } }
 
-  /*
-   * Blue homepage hero, option 2 (components/preview3/blue-hero.tsx). One geometry for the band's globe and
-   * the intro's globe: both are placed from the viewport origin (page top at load), so they coincide.
-   *   --bh band height, --gh/--gw globe size, --cx globe centre x, --gy globe top, --s0 intro start scale
-   */
-  .r3-bh {
-    --bh: max(640px, calc(100svh - 170px));
-    /* Taller than the band and centred on it, so it runs off the top and bottom */
-    --gh: calc(var(--bh) * 1.2);
-    --gw: calc(var(--gh) * 400 / 743);
-    /* Right of the text, but never drifting past the 1440px content column on very wide screens */
-    --cx: min(76vw, calc(50vw + 470px));
-    --gy: calc((var(--bh) - var(--gh)) / 2);
-    --s0: 0.62;
-  }
-  @media (max-width: 1023px) {
-    /* Phones and tablets: globe centred above the text, below the header */
-    .r3-bh { --gh: min(40svh, 380px); --cx: 50vw; --gy: 92px; --s0: 1; }
-    .r3-bh-band { padding-top: calc(var(--gy) + var(--gh) + 28px); }
-  }
-  @media (min-width: 1024px) {
-    /* A floor, not a fixed height: when the text needs more room (short or zoomed windows) the band grows */
-    .r3-bh-band { min-height: var(--bh); }
-  }
-  .r3-bh-globe,
-  .r3-bh-intro-globe {
-    position: absolute;
-    left: calc(var(--cx) - var(--gw) / 2);
-    top: var(--gy);
-    width: var(--gw);
-    height: var(--gh);
-  }
-  .r3-bh-intro {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    pointer-events: none;
-    background: var(--blue);
-    animation: r3-bh-out 0.45s ease 2.2s forwards;
-  }
-  /* Starts centred on screen and smaller, then glides onto the band's globe */
-  .r3-bh-intro-globe {
-    transform: translate(calc(50vw - var(--cx)), calc(50svh - var(--gy) - var(--gh) / 2)) scale(var(--s0));
-    animation: r3-bh-land 1s cubic-bezier(0.83, 0, 0.17, 1) 1.2s forwards;
-  }
-  .r3-bh-tile { opacity: 0; animation: r3-bh-fade 0.35s var(--ease) forwards; }
-  .r3-bh-intro-photo { opacity: 0; animation: r3-bh-fade 0.5s ease 0.75s forwards; }
-  .r3-bh-in { animation: r3-bh-rise 0.8s var(--ease) both; }
-  @keyframes r3-bh-fade { to { opacity: 1; } }
-  @keyframes r3-bh-land { to { transform: none; } }
-  @keyframes r3-bh-out { to { opacity: 0; visibility: hidden; } }
-  @keyframes r3-bh-rise { from { opacity: 0; transform: translateY(18px); } }
-
-  /* Globe mosaic, option 1 (GlobeMosaic in globe.tsx): each tile's second photo fades in and out on its own clock */
-  .r3-mosaic-swap { opacity: 0; animation: r3-mosaic-swap 24s ease-in-out infinite; }
-  @keyframes r3-mosaic-swap {
-    0%, 45% { opacity: 0; }
-    50%, 95% { opacity: 1; }
-    100% { opacity: 0; }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .r3-reveal, .r3-bh-intro { display: none; }
-    .r3-bh-in, .r3-mosaic-swap { animation: none; }
+    .r3-reveal { display: none; }
     .r3-marquee, .r3-globe, .r3-globe-tile { animation: none; }
     .r3-btn, .r3-btn .r3-btn-dot, .r3-zoom-frame img, .r3-lift, .r3-case .r3-case-arrow { transition: none; }
     .r3-btn:hover, .r3-lift:hover { transform: none; }

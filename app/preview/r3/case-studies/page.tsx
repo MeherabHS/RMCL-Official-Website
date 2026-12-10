@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
 import { r3Meta } from '@/components/preview3/seo'
+import { FaqSection } from '@/components/preview3/faq'
+import { CASE_STUDY_FAQS } from '@/components/preview3/pages/services/faqs'
 import { ArrowRight } from 'lucide-react'
 import Link from '@/components/preview3/r3-link'
-import { getAllCaseStudies } from '@/lib/case-studies-data'
+import { r3CaseStudies } from '@/components/preview3/pages/case-studies/shared'
 import { CloseCta } from '@/components/preview3/ui'
 import { Stripes } from '@/components/preview3/sections'
 import ReportCover from '@/components/preview3/report-cover'
@@ -24,7 +26,7 @@ const FEATURED = 'krishak-smart-card-policy-technical-assistance'
  * assignment as a cover grid.
  */
 export default function CaseStudiesIndexR3() {
-  const studies = getAllCaseStudies()
+  const studies = r3CaseStudies()
   const featured = studies.find((c) => c.slug === FEATURED) ?? studies[0]
   const rest = studies.filter((c) => c.slug !== featured.slug)
 
@@ -109,6 +111,8 @@ export default function CaseStudiesIndexR3() {
           </ul>
         </div>
       </section>
+
+      <FaqSection faqs={CASE_STUDY_FAQS} id="cases-faq" />
 
       <CloseCta title="Need a rigorous research or evaluation partner?" body="Tell us about the assignment and the decisions it has to inform." action="Contact RMCL" />
     </div>

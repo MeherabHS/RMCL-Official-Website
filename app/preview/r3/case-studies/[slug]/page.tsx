@@ -4,35 +4,13 @@ import { ogImage, siteUrl } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import Link from '@/components/preview3/r3-link'
-import { getAllCaseStudies, getAllCaseStudySlugs, getCaseStudyBySlug } from '@/lib/case-studies-data'
+import { getAllCaseStudySlugs } from '@/lib/case-studies-data'
 import { Accent, CheckList, CloseCta, NumberedRows } from '@/components/preview3/ui'
 import { Stripes } from '@/components/preview3/sections'
 import ReportCover from '@/components/preview3/report-cover'
-import { CASE_COVER, ReportSection, sectorShort } from '@/components/preview3/pages/case-studies/shared'
+import { CASE_COVER, ReportSection, r3CaseStudies, r3CaseStudy, sectorShort } from '@/components/preview3/pages/case-studies/shared'
 
 type Props = { params: Promise<{ slug: string }> }
-
-/**
- * Round 3 search wording over the shared case-study data (the live pages keep theirs). The Krishok
- * Smart Card is the name the government and press use; "Krishak" stays as the alternative spelling.
- * URLs are unchanged so each page keeps its search history.
- */
-const R3_WORDING: Record<string, { shortTitle: string; title: string; metadata: { title: string; description: string } }> = {
-  'krishak-smart-card-policy-technical-assistance': {
-    shortTitle: 'Krishok Smart Card: Policy & Technical Assistance',
-    title: 'Policy, Regulatory and Technical Assistance for the Krishok Smart Card (Krishak Smart Card)',
-    metadata: {
-      title: 'Krishok Smart Card Policy & Technical Assistance',
-      description:
-        'RMCL designed the policy, regulatory and operational framework for Bangladesh’s Krishok Smart Card (Krishak Card) for farmers.',
-    },
-  },
-}
-
-const getStudy = (slug: string) => {
-  const s = getCaseStudyBySlug(slug)
-  return s && { ...s, ...R3_WORDING[slug] }
-}
 
 export function generateStaticParams() {
   return getAllCaseStudySlugs().map((slug) => ({ slug }))
@@ -40,7 +18,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const study = getStudy(slug)
+  const study = r3CaseStudy(slug)
   if (!study) return { title: 'Case Study' }
   // Canonical and share card point at the production path: these pages replace the live ones at the same URLs
   const url = `${siteUrl}/case-studies/${slug}`
@@ -56,10 +34,10 @@ const rows = (items: readonly string[]) => items.map((title) => ({ title }))
 
 export default async function CaseStudyR3({ params }: Props) {
   const { slug } = await params
-  const study = getStudy(slug)
+  const study = r3CaseStudy(slug)
   if (!study) notFound()
 
-  const all = getAllCaseStudies()
+  const all = r3CaseStudies()
   const at = all.findIndex((c) => c.slug === slug)
   const prev = all[(at - 1 + all.length) % all.length]
   const next = all[(at + 1) % all.length]

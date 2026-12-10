@@ -1,13 +1,13 @@
 import Image from 'next/image'
 import Link from './r3-link'
 import { ArrowUpRight } from 'lucide-react'
-import { getAllCaseStudies } from '@/lib/case-studies-data'
+import { r3CaseStudies } from '@/components/preview3/pages/case-studies/shared'
 import { RmclGlobe } from './globe'
 
 /* ── Work: case studies as editorial rows on navy ─────────────────────────── */
 
 export function Work() {
-  const studies = getAllCaseStudies()
+  const studies = r3CaseStudies()
   return (
     <section id="work" aria-labelledby="r3-work-title" className="relative scroll-mt-20 overflow-clip bg-[#071A3D] py-12 text-white md:py-16">
       {/* RMCL globe in brand blue on navy, right side behind the list */}

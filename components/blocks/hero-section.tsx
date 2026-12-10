@@ -63,11 +63,8 @@ export default function HeroSection({
   bottomRamp = true,
   textInsetClassName,
   wide = false,
-  media,
   place = 'in Bangladesh',
 }: {
-  /** Replaces the right-hand photo (and its fades); the round 3 preview shows the photo inside the RMCL globe. */
-  media?: ReactNode
   /** The headline's gradient place; a round 3 preview cycles it through where RMCL works. */
   place?: ReactNode
   bottomRamp?: boolean
@@ -213,7 +210,6 @@ export default function HeroSection({
 
           {/* Right — architectural image */}
           <div className={`relative w-full h-[45vh] lg:h-auto ${wide ? 'lg:w-[40%]' : 'lg:w-[45%]'} min-h-[45vh] lg:min-h-0 overflow-hidden`}>
-            {media ?? (<>
             <Image
               src="/assets/hero-bg-v2.jpeg"
               alt="Modern high-rise office towers — visual context for RMCL global management consulting"
@@ -238,7 +234,6 @@ export default function HeroSection({
               className="absolute inset-x-0 bottom-0 h-32 pointer-events-none"
               style={{ background: 'linear-gradient(to bottom, transparent, white)' }}
             />
-            </>)}
           </div>
         </div>
 
