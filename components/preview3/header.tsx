@@ -25,8 +25,11 @@ export default function Header() {
     const onScroll = () => {
       // A light (white) top band, like the live site's hero, needs the solid header from the start
       if (document.querySelector('#main > [data-hero-tone="light"]')) return setSolid(true)
-      // The first visible block (JSON-LD <script> tags come first on some pages and have no size)
-      const hero = [...(document.getElementById('main')?.children ?? [])].find((el) => el.tagName !== 'SCRIPT')
+      // The first block in the page flow: skip JSON-LD <script> tags (no size) and fixed overlays such as the
+      // globe intro on the team page, which never scroll away and would keep the header transparent for good
+      const hero = [...(document.getElementById('main')?.children ?? [])].find(
+        (el) => el.tagName !== 'SCRIPT' && getComputedStyle(el).position !== 'fixed',
+      )
       const bottom = hero ? hero.getBoundingClientRect().bottom : window.innerHeight * 0.8 - window.scrollY
       setSolid(bottom <= 76)
     }
