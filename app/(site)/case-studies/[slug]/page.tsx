@@ -64,7 +64,7 @@ export default async function CaseStudyR3({ params }: Props) {
             about: study.sector,
           },
           breadcrumbJsonLd([
-            ['Case studies', '/case-studies'],
+            ['Our work', '/case-studies'],
             [study.shortTitle, `/case-studies/${slug}`],
           ]),
         ]}

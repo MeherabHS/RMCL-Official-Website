@@ -10,7 +10,6 @@ const LINKS = [
   { label: 'Services', href: '/#services' },
   { label: 'Sectors', href: '/#sectors' },
   { label: 'Work', href: '/case-studies' },
-  { label: 'Insights', href: '/insights' },
   { label: 'Team', href: '/team' },
 ]
 

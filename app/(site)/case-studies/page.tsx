@@ -4,31 +4,37 @@ import { FaqSection } from '@/components/preview3/faq'
 import { CASE_STUDY_FAQS } from '@/components/preview3/pages/services/faqs'
 import { ArrowRight } from 'lucide-react'
 import Link from '@/components/preview3/r3-link'
-import { r3CaseStudies } from '@/components/preview3/pages/case-studies/shared'
+import { r3CaseStudies, workItems } from '@/components/preview3/pages/case-studies/shared'
+import { getInsightPosts } from '@/lib/cms-data'
+import { insightItems } from '@/components/preview3/pages/insights/content'
 import { CloseCta } from '@/components/preview3/ui'
 import { Stripes } from '@/components/preview3/sections'
 import ReportCover from '@/components/preview3/report-cover'
 import { CASE_COVER, sectorShort } from '@/components/preview3/pages/case-studies/shared'
+import { WorkGrid } from '@/components/preview3/pages/case-studies/work-grid'
 
 export const metadata: Metadata = r3Meta(
   '/case-studies',
   // Search wording ("case studies"), not the nav label
   'Research & Evaluation Case Studies',
-  'RMCL case studies in research, monitoring and evaluation, public health, surveys, policy advisory and data systems across Bangladesh.',
+  'RMCL case studies and reports in research, monitoring and evaluation, public health, surveys, policy advisory and data systems across Bangladesh.',
 )
+// Rendered once and kept until an admin save clears it (lib/cms-revalidate.ts): the reports come from the CMS.
+export const revalidate = false
 
 /** Featured first: the assignment with RMCL's own report cover. */
 const FEATURED = 'krishak-smart-card-policy-technical-assistance'
 
 /**
- * Our work in the publications structure from the first redesign round: a title band with the
- * logo's three stripes, one featured assignment (cover + study profile), then every other
- * assignment as a cover grid.
+ * Our work, case studies and CMS reports in one place (the old /insights index redirects here): a title band
+ * with the logo's three stripes, one featured assignment (cover + study profile), then everything else as a
+ * cover grid. Each report links to its own /insights/<slug> page, so no article URL changed.
  */
-export default function CaseStudiesIndexR3() {
+export default async function CaseStudiesIndexR3() {
   const studies = r3CaseStudies()
+  const posts = await getInsightPosts().catch(() => null)
   const featured = studies.find((c) => c.slug === FEATURED) ?? studies[0]
-  const rest = studies.filter((c) => c.slug !== featured.slug)
+  const rest = workItems(insightItems(posts)).filter((w) => w.href !== `/case-studies/${featured.slug}`)
 
   return (
     // data-hero-tone="light": the header shows its solid style over this white title band
@@ -39,7 +45,7 @@ export default function CaseStudiesIndexR3() {
             Our work
           </h1>
           <p className="max-w-[56ch] text-[clamp(1.05rem,1.3vw,1.2rem)] leading-[1.6] text-[#4D5B75]">
-            Selected assignments for ministries, development partners and NGOs: the challenge, our role, the methods and
+            Assignments and reports for ministries, development partners and NGOs: the challenge, our role, the methods and
             what was delivered.
           </p>
           <Stripes className="mt-4" />
@@ -83,34 +89,7 @@ export default function CaseStudiesIndexR3() {
         </div>
       </section>
 
-      <section aria-labelledby="all-title" className="py-16">
-        <div className="r3-wrap grid gap-10">
-          <h2 id="all-title" className="display text-[clamp(1.8rem,3vw,2.4rem)] font-semibold text-[#112755]">
-            More assignments
-          </h2>
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">
-            {rest.map((c) => (
-              <li key={c.slug}>
-                <Link href={`/case-studies/${c.slug}`} className="r3-glass r3-lift group grid h-full grid-cols-1 content-start gap-4 rounded-[20px] p-3 pb-5">
-                  <ReportCover
-                    title={c.shortTitle}
-                    kind={sectorShort(c.sector)}
-                    cover={CASE_COVER[c.slug]}
-                    sizes="(min-width: 1024px) 280px, 45vw"
-                    className="transition-transform duration-300 group-hover:-translate-y-0.5"
-                  />
-                  <div className="grid gap-1 px-2">
-                    <span className="text-[15px] text-[#4D5B75]">{c.assignmentType}</span>
-                    <span lang="en" className="display hyphens-auto break-words text-[1.1rem] font-semibold !leading-snug text-[#112755] group-hover:underline group-hover:underline-offset-4 sm:text-[1.2rem]">
-                      {c.shortTitle}
-                    </span>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <WorkGrid items={rest} />
 
       <FaqSection faqs={CASE_STUDY_FAQS} id="cases-faq" />
 

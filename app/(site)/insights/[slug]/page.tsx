@@ -81,7 +81,7 @@ export default async function InsightDetail({ params }: PageProps) {
               : {}),
           },
           breadcrumbJsonLd([
-            ['Insights', '/insights'],
+            ['Our work', '/case-studies'],
             [title, `/insights/${slug}`],
           ]),
         ]}

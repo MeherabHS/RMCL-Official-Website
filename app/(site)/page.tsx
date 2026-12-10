@@ -8,7 +8,8 @@ import { ShiftingPlace } from '@/components/preview3/shifting-place'
 import Intro from '@/components/preview3/statement'
 import ServicesIndex from '@/components/preview3/services-index'
 import Sectors from '@/components/preview3/sectors'
-import { Insights, Offices, Work } from '@/components/preview3/sections'
+import { Offices, Work } from '@/components/preview3/sections'
+import { workItems } from '@/components/preview3/pages/case-studies/shared'
 import { CloseCta } from '@/components/preview3/ui'
 import { FaqSection } from '@/components/preview3/faq'
 import { HOME_FAQS } from '@/components/preview3/pages/services/faqs'
@@ -49,9 +50,8 @@ export default async function PreviewHomeR3() {
       <Intro />
       <ServicesIndex />
       <Sectors />
-      <Work />
+      <Work items={workItems(insights)} />
       <Offices />
-      <Insights items={insights} />
       <FaqSection faqs={HOME_FAQS} id="home-faq" />
       <CloseCta />
     </>

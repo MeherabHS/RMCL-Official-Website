@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react'
 import { getAllCaseStudies, getCaseStudyBySlug } from '@/lib/case-studies-data'
+import { isPlaceholderImage } from '@/components/preview3/photos'
+import type { InsightItem } from '@/components/preview3/pages/insights/content'
+import { STUDY_FACTS } from '@/components/preview3/pages/insights/study-facts'
 import { tone, type Tone } from '@/components/preview3/ui'
 import { P } from '@/components/preview3/photos'
 
@@ -74,3 +77,39 @@ export const r3CaseStudy = (slug: string) => {
 
 /** Every case study, with round 3 wording, for listings (index page, homepage "Work", prev/next links). */
 export const r3CaseStudies = () => getAllCaseStudies().map((s) => ({ ...s, ...R3_WORDING[s.slug] }))
+
+/** One piece of RMCL's work: a case study (/case-studies) or a CMS report post (/insights). */
+export type WorkItem = { href: string; title: string; kind: string; type: string; where?: string; cover?: string | null }
+
+/**
+ * Case studies and report posts as one list ("Our work"), alternating so both kinds show early. Report
+ * titles read "Sector: Title" on the live site; a one- or two-word prefix becomes the kind label.
+ */
+export function workItems(reports: InsightItem[]): WorkItem[] {
+  const cases: WorkItem[] = r3CaseStudies().map((c) => ({
+    href: `/case-studies/${c.slug}`,
+    title: c.shortTitle,
+    kind: sectorShort(c.sector),
+    type: c.assignmentType,
+    where: c.geography,
+    cover: CASE_COVER[c.slug],
+  }))
+  const posts: WorkItem[] = reports.map((it) => {
+    const m = it.title.match(/^(\S+(?: \S+)?):\s+(.+)$/)
+    const facts = STUDY_FACTS[it.slug]
+    return {
+      href: `/insights/${it.slug}`,
+      title: m ? m[2] : it.title,
+      kind: m ? m[1] : it.category,
+      type: facts?.type ?? it.category,
+      where: facts?.coverage,
+      cover: isPlaceholderImage(it.image) ? null : it.image,
+    }
+  })
+  const out: WorkItem[] = []
+  for (let i = 0; i < Math.max(cases.length, posts.length); i++) {
+    if (cases[i]) out.push(cases[i])
+    if (posts[i]) out.push(posts[i])
+  }
+  return out
+}

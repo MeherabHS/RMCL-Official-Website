@@ -92,7 +92,7 @@ export const TEAM_FAQS: Faq[] = [
 export const CASE_STUDY_FAQS: Faq[] = [
   {
     q: 'What projects has RMCL delivered?',
-    a: 'RMCL’s case studies include the National Krishok Smart Card Policy for the Ministry of Agriculture, HIV and key population research, an agriculture baseline survey, a baseline of the criminal justice response to the commercial sexual exploitation of children, and immunization data systems work in Bangladesh.',
+    a: 'RMCL’s work includes the National Krishok Smart Card Policy and a nationwide farmers’ needs assessment for the Ministry of Agriculture, a nationwide drug use prevalence study for the Department of Narcotics Control with Bangladesh Medical University, an urban health facility survey under UPHCSDP-II, the national Guideline for Prison Health Interventions, a 14-district assessment among people who inject drugs and female sex workers for Save the Children, a GBV end-line evaluation in the Rohingya camps for World Vision, and a national evaluation for the Department of Social Services.',
   },
   {
     q: 'Does RMCL work on government projects?',

@@ -167,7 +167,7 @@ export function R3InsightArticle({ title, summary, label, photo, cover, facts, c
   return (
     <>
       <PageHero
-        crumbs={[{ label: 'Home', href: '/' }, { label: 'Insights', href: '/insights' }, { label: title }]}
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Our work', href: '/case-studies' }, { label: title }]}
         label={label}
         title={<span className="block max-w-[22ch] text-[clamp(2.1rem,4.2vw,4rem)]">{title}</span>}
         intro={summary}
@@ -231,8 +231,8 @@ export function R3InsightArticle({ title, summary, label, photo, cover, facts, c
                   </li>
                 ))}
               </ul>
-              <Link href="/insights" className="r3-link mt-8 inline-flex min-h-11 items-center text-[15px] font-semibold text-[#0B63CE]">
-                All insights
+              <Link href="/case-studies" className="r3-link mt-8 inline-flex min-h-11 items-center text-[15px] font-semibold text-[#0B63CE]">
+                All our work
               </Link>
             </div>
           </aside>
@@ -243,10 +243,10 @@ export function R3InsightArticle({ title, summary, label, photo, cover, facts, c
         <Section t="paper" labelledBy="r3-more-insights">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <h2 id="r3-more-insights" className="display text-[clamp(2.2rem,4.6vw,4rem)] font-bold text-[#071A3D]">
-              More insights
+              More reports
             </h2>
-            <Link href="/insights" className="r3-link inline-flex min-h-11 items-center gap-2 text-[16px] font-semibold text-[#071A3D]">
-              All insights <ArrowUpRight className="h-4 w-4" aria-hidden />
+            <Link href="/case-studies" className="r3-link inline-flex min-h-11 items-center gap-2 text-[16px] font-semibold text-[#071A3D]">
+              All our work <ArrowUpRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
           <ul className="mt-10 grid gap-5 md:grid-cols-3">
@@ -257,7 +257,7 @@ export function R3InsightArticle({ title, summary, label, photo, cover, facts, c
                   <span className="display mt-4 text-[clamp(1.4rem,2vw,1.8rem)] font-semibold !leading-[1.1] text-[#071A3D] group-hover:text-[#0F6FE0]">{it.title}</span>
                   <span className="mt-3 flex-1 text-[15.5px] leading-[1.55] text-[#5B6782]">{it.summary}</span>
                   <span className="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-[#071A3D]">
-                    Read the insight <ArrowUpRight className="h-4 w-4" aria-hidden />
+                    Read the report <ArrowUpRight className="h-4 w-4" aria-hidden />
                   </span>
                 </Link>
               </li>

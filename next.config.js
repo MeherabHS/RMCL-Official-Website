@@ -63,6 +63,8 @@ const nextConfig = {
         destination: '/services/education-tvet-skills',
         permanent: true,
       },
+      // Case studies and insights are one list, "Our work"; report articles keep their /insights/<slug> URLs
+      { source: '/insights', destination: '/case-studies', permanent: true },
       // The redesign was previewed under /preview; links shared during review land on the live pages
       { source: '/preview/r3', destination: '/', permanent: true },
       { source: '/preview/r3/hero-original', destination: '/', permanent: true },
