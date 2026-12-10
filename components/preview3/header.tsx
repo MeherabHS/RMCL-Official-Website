@@ -247,13 +247,17 @@ function ServicesMenu({ current, pathname }: { current: 'page' | 'location' | un
       {/* pt-4 bridges the gap under the link, so the pointer can travel down without the panel closing */}
       <div
         id="r3-services-menu"
-        className={`absolute left-1/2 top-full w-[640px] -translate-x-1/2 pt-4 transition-[opacity,translate,scale,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          open ? 'visible translate-y-0 scale-100 opacity-100' : 'invisible -translate-y-2 scale-[0.98] opacity-0'
+        className={`absolute left-1/2 top-full w-[640px] -translate-x-1/2 pt-4 transition-[translate,scale,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          open ? 'visible translate-y-0 scale-100' : 'invisible -translate-y-2 scale-[0.98]'
         }`}
       >
-        {/* Dark frosted glass with the RMCL globe, matching the team profile popup */}
+        {/* Dark frosted glass with the RMCL globe, matching the team profile popup. The fade is on THIS element:
+            any partly transparent parent switches the backdrop blur off until it is fully opaque, so fading the
+            wrapper made the frost appear late. */}
         <div
-          className="relative overflow-hidden rounded-[22px] p-7 text-white backdrop-blur-[22px] backdrop-saturate-[1.6]"
+          className={`relative overflow-hidden rounded-[22px] p-7 text-white backdrop-blur-[22px] backdrop-saturate-[1.6] transition-opacity duration-200 ease-out ${
+            open ? 'opacity-100' : 'opacity-0'
+          }`}
           style={{
             background: 'linear-gradient(160deg, rgba(23,40,66,0.74) 0%, rgba(11,22,40,0.84) 100%)',
             border: '1px solid rgba(255,255,255,0.12)',
