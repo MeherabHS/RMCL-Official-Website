@@ -4,8 +4,12 @@
  * site; nothing is estimated. Posts without an entry simply show no panel.
  *
  * Kept in code rather than the database so the facts ship with the design; move them into the CMS if
- * editors need to change them. To confirm with RMCL: the farmers' card post says 25 million farmer
- * families in its text but 22 million in its title, so neither figure is used here.
+ * editors need to change them.
+ *
+ * Krishak Smart Card scale: about 22 million farmer families. Verified 10 Dec 2026 against the live site
+ * (the needs-assessment post says 22 million twice; the technology post says 22 million in its title)
+ * and public reporting on the PARTNER-era card (22 million IDs; 2.27 crore farmers). The technology
+ * post's "25 million" (summary and overview) matches no source and should be corrected in the CMS.
  */
 export type StudyFacts = {
   /** Report title as printed on the cover */
@@ -27,7 +31,7 @@ export const STUDY_FACTS: Record<string, StudyFacts> = {
     commissionedBy: 'Department of Agricultural Extension, Ministry of Agriculture',
     funder: 'World Bank',
     programme: 'PARTNER: Program on Agricultural and Rural Transformation for Nutrition, Entrepreneurship, and Resilience in Bangladesh',
-    coverage: 'Nationwide, Bangladesh',
+    coverage: 'Nationwide, Bangladesh: about 22 million farmer families',
     published: 'February 2025',
   },
   'technology-advisory-develop-policy-and-guidelines-for-22-million-farmers-card-initiative': {
@@ -36,7 +40,7 @@ export const STUDY_FACTS: Record<string, StudyFacts> = {
     commissionedBy: 'Department of Agricultural Extension, Ministry of Agriculture',
     funder: 'World Bank',
     programme: 'PARTNER, Krishok (Krishak) Smart Card initiative',
-    coverage: 'Nationwide, Bangladesh',
+    coverage: 'Nationwide, Bangladesh: about 22 million farmer families',
     published: 'March 2025',
   },
   'prevalence-study-nationwide-drug-abuse-and-associated-factors-study-in-bangladesh': {
