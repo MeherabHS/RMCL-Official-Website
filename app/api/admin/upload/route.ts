@@ -10,9 +10,18 @@ const ALLOWED_MIME_TYPES = new Set([
   'image/jpeg',
   'image/png',
   'image/webp',
+  'application/pdf',
 ])
 
-const ALLOWED_EXTENSIONS = new Set(['jpg', 'jpeg', 'png', 'webp'])
+const ALLOWED_EXTENSIONS = new Set(['jpg', 'jpeg', 'png', 'webp', 'pdf'])
+
+// Each MIME type must arrive with a matching extension (no image MIME on a .pdf, etc.)
+const EXTENSIONS_FOR_MIME: Record<string, string[]> = {
+  'image/jpeg': ['jpg', 'jpeg'],
+  'image/png': ['png'],
+  'image/webp': ['webp'],
+  'application/pdf': ['pdf'],
+}
 
 // Explicitly blocked types (even if MIME is spoofed)
 const BLOCKED_EXTENSIONS = new Set([
@@ -21,7 +30,8 @@ const BLOCKED_EXTENSIONS = new Set([
   'xml', 'xhtml', 'css', 'json',
 ])
 
-const MAX_SIZE = 5 * 1024 * 1024 // 5MB
+const MAX_SIZE = 5 * 1024 * 1024 // 5MB images
+const MAX_PDF_SIZE = 10 * 1024 * 1024 // 10MB PDFs (nginx client_max_body_size is 10M)
 const UPLOAD_DIR = path.join(process.cwd(), 'public', 'uploads')
 
 // Magic bytes for file type validation
@@ -29,6 +39,7 @@ const MAGIC_BYTES: Record<string, number[]> = {
   'image/jpeg': [0xFF, 0xD8, 0xFF],
   'image/png': [0x89, 0x50, 0x4E, 0x47],
   'image/webp': [0x52, 0x49, 0x46, 0x46], // RIFF header
+  'application/pdf': [0x25, 0x50, 0x44, 0x46], // %PDF
 }
 
 function validateMagicBytes(buffer: ArrayBuffer, mimeType: string): boolean {
@@ -70,15 +81,16 @@ export async function POST(request: NextRequest) {
     // Validate MIME type
     if (!ALLOWED_MIME_TYPES.has(file.type)) {
       return NextResponse.json(
-        { error: 'Invalid file type. Allowed: jpg, jpeg, png, webp.' },
+        { error: 'Invalid file type. Allowed: jpg, jpeg, png, webp, pdf.' },
         { status: 400 }
       )
     }
 
     // Validate file size
-    if (file.size > MAX_SIZE) {
+    const isPdf = file.type === 'application/pdf'
+    if (file.size > (isPdf ? MAX_PDF_SIZE : MAX_SIZE)) {
       return NextResponse.json(
-        { error: 'File too large. Maximum 5MB.' },
+        { error: isPdf ? 'File too large. Maximum 10MB for PDFs.' : 'File too large. Maximum 5MB for images.' },
         { status: 400 }
       )
     }
@@ -86,7 +98,7 @@ export async function POST(request: NextRequest) {
     // Validate extension
     const sanitizedName = sanitizeFilename(file.name)
     const ext = sanitizedName.split('.').pop()?.toLowerCase() || ''
-    if (!ALLOWED_EXTENSIONS.has(ext)) {
+    if (!ALLOWED_EXTENSIONS.has(ext) || !EXTENSIONS_FOR_MIME[file.type]?.includes(ext)) {
       return NextResponse.json(
         { error: 'Invalid file extension.' },
         { status: 400 }

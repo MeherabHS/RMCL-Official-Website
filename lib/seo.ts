@@ -7,7 +7,7 @@ export const defaultTitle =
   'Research & Management Consulting Firm in Bangladesh | RMCL'
 
 export const defaultDescription =
-  'RMCL is a Bangladesh-based research and management consulting firm providing research, monitoring and evaluation, public health, data analytics, policy advisory, technical assistance, digital transformation, and development consulting services.'
+  'Research, monitoring and evaluation, public health, data analytics and policy advisory for governments, NGOs and development partners in Bangladesh and Kenya.'
 
 export const seoKeywords = [
   'Research and Management Consultants Ltd',
@@ -267,3 +267,21 @@ export const seoKeywords = [
   'evidence based decision support Bangladesh',
   'consulting and analytics firm Bangladesh',
 ]
+/**
+ * Meta descriptions over ~160 characters are cut off in search results. Trims at a word
+ * boundary and ends with an ellipsis; shorter text is returned unchanged.
+ */
+export function metaDescription(text: string, max = 158): string {
+  const clean = text.replace(/\s+/g, ' ').trim()
+  if (clean.length <= max) return clean
+  const cut = clean.slice(0, max - 1)
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.\-–—]+$/, '') + '…'
+}
+
+/** The site share image (app/opengraph-image.png). Pages that define their own openGraph block must list it, because a page's openGraph replaces the layout's and the file's image. */
+export const ogImage = {
+  url: `${siteUrl}/opengraph-image.png`,
+  width: 1200,
+  height: 630,
+  alt: 'Research and Management Consultants Ltd: research and management consulting in Dhaka, Bangladesh and Nairobi, Kenya',
+}

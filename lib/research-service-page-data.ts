@@ -6,9 +6,9 @@ export const researchServicePageData = {
   metadata: {
     title: 'Research Consulting Services in Bangladesh',
     description:
-  'RMCL provides research consulting services in Bangladesh, including quantitative, qualitative, mixed-methods, social and development research, household surveys, KAP studies, needs assessments, operational research, public health research, and policy studies for governments, NGOs, donors, and institutions.',
+  'Quantitative, qualitative and mixed-methods research in Bangladesh: household surveys, KAP studies, needs assessments and operational research.',
   },
-  title: 'Research',
+  title: 'Research Consulting Services in Bangladesh',
 heroIntro:
   'Research and Management Consultants Ltd. (RMCL) provides research consulting services in Bangladesh for governments, development partners, NGOs, academic institutions, and private sector organizations. RMCL specializes in quantitative, qualitative, and mixed-method research, including social and development research, household surveys, KAP studies, needs assessments, baseline studies, public health research, operational research, and analytical studies that support policy formulation, programme design, and strategic decision-making.',
   overviewParagraphs: [

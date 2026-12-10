@@ -41,10 +41,21 @@ export interface InsightPostData {
   slug: string
   published: boolean
   createdAt: Date
+  updatedAt: Date
 }
 
 // Cast prisma to any to avoid stale TS server type cache issues after schema changes.
 const db = prisma as any
+
+/** Cache tags for admin-managed content; lib/cms-revalidate.ts clears them on every admin save. */
+export const CMS_TAGS = { about: 'cms-about', insights: 'cms-insights', team: 'cms-team' } as const
+
+/**
+ * Part of every cache key. Bump it whenever the caching setup changes: entries saved by older code
+ * (for example before these caches were tagged) can then never be served again, because a "keep until
+ * cleared" entry without the tag could otherwise outlive every admin save.
+ */
+const CACHE_VERSION = 'v2-tagged'
 
 // ── Cache key constants ───────────────────────────────────────────────────────
 const CACHE_KEY_ABOUT = 'cms-about-items'
@@ -53,9 +64,8 @@ const CACHE_KEY_INSIGHT_SLUG = 'cms-insight-by-slug'
 const CACHE_KEY_ABOUT_SLUG = 'cms-about-by-slug'
 
 // ── Internal cached fetchers ──────────────────────────────────────────────────
-// Revalidate every 300s (5 min) as a safety net.
-// Admin saves call revalidatePath('/', 'layout') which immediately invalidates
-// both the page ISR cache and all unstable_cache entries in Next.js 16.
+// Cached until an admin save clears the tag (lib/cms-revalidate.ts); no timed refresh needed.
+// Admin saves call refreshSite() (lib/cms-revalidate.ts): it expires these tags and the cached pages.
 
 const _cachedAboutItems = unstable_cache(
   async (): Promise<AboutItemData[] | null> => {
@@ -87,8 +97,8 @@ const _cachedAboutItems = unstable_cache(
       return null
     }
   },
-  [CACHE_KEY_ABOUT],
-  { revalidate: 300 }
+  [CACHE_KEY_ABOUT, CACHE_VERSION],
+  { revalidate: false, tags: [CMS_TAGS.about] }
 )
 
 const _cachedInsightPosts = unstable_cache(
@@ -117,13 +127,14 @@ const _cachedInsightPosts = unstable_cache(
         slug: post.slug,
         published: post.published,
         createdAt: post.createdAt,
+        updatedAt: post.updatedAt,
       }))
     } catch {
       return null
     }
   },
-  [CACHE_KEY_INSIGHTS],
-  { revalidate: 300 }
+  [CACHE_KEY_INSIGHTS, CACHE_VERSION],
+  { revalidate: false, tags: [CMS_TAGS.insights] }
 )
 
 const _cachedInsightBySlug = unstable_cache(
@@ -143,13 +154,14 @@ const _cachedInsightBySlug = unstable_cache(
         slug: post.slug,
         published: post.published,
         createdAt: post.createdAt,
+        updatedAt: post.updatedAt,
       }
     } catch {
       return null
     }
   },
-  [CACHE_KEY_INSIGHT_SLUG],
-  { revalidate: 300 }
+  [CACHE_KEY_INSIGHT_SLUG, CACHE_VERSION],
+  { revalidate: false, tags: [CMS_TAGS.insights] }
 )
 
 const _cachedAboutItemBySlug = unstable_cache(
@@ -173,8 +185,8 @@ const _cachedAboutItemBySlug = unstable_cache(
       return null
     }
   },
-  [CACHE_KEY_ABOUT_SLUG],
-  { revalidate: 300 }
+  [CACHE_KEY_ABOUT_SLUG, CACHE_VERSION],
+  { revalidate: false, tags: [CMS_TAGS.about] }
 )
 
 // ── Team Members cached fetcher ───────────────────────────────────────────────
@@ -185,10 +197,13 @@ const _cachedTeamMembers = unstable_cache(
   async (): Promise<TeamMemberData[] | null> => {
     if (!db) return null
     try {
-      const members: any[] = await db.teamMember.findMany({
-        where: { active: true },
-        orderBy: { sortOrder: 'asc' },
-      })
+      const [setting, members]: [any, any[]] = await Promise.all([
+        db.cmsSetting.findUnique({ where: { key: 'team_initialized' } }),
+        db.teamMember.findMany({ where: { active: true }, orderBy: { sortOrder: 'asc' } }),
+      ])
+      // Until the built-in team has been imported (admin → Team → Import), the site keeps the static list,
+      // so a half-filled database can never drop people from the Team page.
+      if (!setting || setting.value !== 'true') return null
       return members.map((m: any): TeamMemberData => ({
         id: m.id,
         name: m.name,
@@ -209,8 +224,8 @@ const _cachedTeamMembers = unstable_cache(
       return null
     }
   },
-  [CACHE_KEY_TEAM],
-  { revalidate: 300 }
+  [CACHE_KEY_TEAM, CACHE_VERSION],
+  { revalidate: false, tags: [CMS_TAGS.team] }
 )
 
 // ── Public exports as named async functions ───────────────────────────────────

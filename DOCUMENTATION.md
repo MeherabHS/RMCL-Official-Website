@@ -14,7 +14,7 @@ Technical reference for the **rmcl-official-platform** repo: structure, configur
 | **Motion** | Framer Motion (hero marquee, cards, nav, team modal) |
 | **Content** | Static TS modules in `lib/`; CMS-managed via PostgreSQL + Prisma; shared shapes in `types/index.ts` |
 | **Database** | PostgreSQL via **Prisma 7** ORM (`prisma/schema.prisma`, `prisma.config.ts`) |
-| **Auth** | Cookie-based HMAC session (`lib/auth.ts`, `middleware.ts`) |
+| **Auth** | Cookie-based HMAC session (`lib/auth.ts`, `proxy.ts`) |
 | **Images** | `next/image`; `next.config.js` sets **`images.remotePatterns: []`** (local assets only); uploads to `public/uploads/` |
 | **HTTP hardening** | CSP and security headers via `next.config.js` → `headers()` |
 | **E2E** | Playwright — `playwright.config.ts`, specs in `tests/` |
@@ -114,7 +114,7 @@ A lightweight internal content management system that allows RMCL administrators
 | Component | File | Details |
 |-----------|------|---------|
 | **Auth logic** | `lib/auth.ts` | HMAC-SHA256 signed cookie sessions, 8-hour expiry; scrypt password hashing; timing-safe comparisons |
-| **Middleware** | `middleware.ts` | Protects all `/admin/*` routes (except `/admin/login`); validates token structure and expiry |
+| **Middleware** | `proxy.ts` | Protects all `/admin/*` routes (except `/admin/login`); validates token structure and expiry |
 | **Login API** | `app/api/admin/login/route.ts` | Validates credentials from env vars; rate-limits (5 attempts / 15 min); CSRF check; Zod validation |
 | **Logout API** | `app/api/admin/logout/route.ts` | Destroys session cookie (sets maxAge=0) |
 | **CSRF protection** | `lib/security.ts` | Origin/Referer header validation on all mutating requests |
@@ -263,7 +263,7 @@ Public Homepage ← lib/cms-data.ts ← Prisma ← PostgreSQL
 | **File upload** | `app/api/admin/upload/route.ts` | MIME + extension + magic bytes validation; path traversal protection; SVG/executable blocklist |
 | **CSP** | `next.config.js` | `default-src 'self'`; `frame-ancestors 'none'`; `base-uri 'self'`; `form-action 'self'`; `object-src 'none'` |
 | **Security headers** | `next.config.js` | X-Frame-Options DENY; X-Content-Type-Options nosniff; Referrer-Policy strict-origin-when-cross-origin; Permissions-Policy |
-| **Route protection** | `middleware.ts` | All `/admin/*` routes require valid session; redirects to login |
+| **Route protection** | `proxy.ts` | All `/admin/*` routes require valid session; redirects to login |
 | **Error handling** | All API routes | Generic error messages; no stack traces, DB details, or env vars exposed |
 | **Database** | Prisma ORM | No raw SQL; parameterized queries; unique slug constraints |
 

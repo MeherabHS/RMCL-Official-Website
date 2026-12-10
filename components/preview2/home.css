@@ -1,0 +1,151 @@
+/*
+ * Round 2 homepage preview (/preview/home).
+ * Keeps the live site's identity: white hero, bright-blue body (#1E90FF / #38BDF8),
+ * navy type (#0B2350), white cards, dark footer. Scoped to .r2 so nothing else changes.
+ */
+.r2 {
+  --r2-blue: #1e90ff;
+  --r2-sky: #38bdf8;
+  --r2-navy: #0b2350;
+  --r2-ink: #0d1b2a;
+  --r2-body: #475569;
+  --r2-line: #e2e8f0;
+  --r2-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: var(--font-r2), 'Segoe UI', system-ui, sans-serif;
+  color: var(--r2-ink);
+  background: #fff;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.r2 h1,
+.r2 h2,
+.r2 h3 {
+  text-wrap: balance;
+}
+.r2 p {
+  text-wrap: pretty;
+}
+.r2 ::selection {
+  background: var(--r2-sky);
+  color: var(--r2-navy);
+}
+.r2 :focus-visible {
+  outline: 3px solid var(--r2-sky);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* One shared content width so every section's left and right edges line up. */
+.r2-wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+@media (min-width: 640px) {
+  .r2-wrap { padding-inline: 32px; }
+}
+@media (min-width: 1024px) {
+  .r2-wrap { padding-inline: 40px; }
+}
+
+/* The live hero's blue-to-sky gradient on a phrase. */
+.r2-grad {
+  background-image: linear-gradient(135deg, #1e90ff 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Buttons: one primary (the live gradient pill), one secondary. Step on hover, press on click. */
+.r2-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  transition: transform 180ms var(--r2-ease), box-shadow 180ms var(--r2-ease), background-color 180ms var(--r2-ease);
+}
+.r2-btn:hover { transform: translateY(-2px); }
+.r2-btn:active { transform: translateY(0) scale(0.98); }
+.r2-btn svg { transition: transform 180ms var(--r2-ease); }
+.r2-btn:hover svg { transform: translateX(3px); }
+.r2-btn-primary {
+  color: #fff;
+  background: linear-gradient(90deg, #38bdf8 0%, #1e90ff 100%);
+  box-shadow: 0 6px 20px rgba(30, 144, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.r2-btn-primary:hover {
+  box-shadow: 0 12px 32px rgba(30, 144, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.r2-btn-secondary {
+  color: var(--r2-navy);
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px #cbd5e1;
+}
+.r2-btn-secondary:hover { box-shadow: inset 0 0 0 1.5px var(--r2-blue); }
+.r2-btn-white {
+  color: var(--r2-navy);
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(11, 35, 80, 0.18);
+}
+
+/* Linked cards lift 2px; photos inside them zoom slightly. */
+.r2-card {
+  transition: transform 220ms var(--r2-ease), box-shadow 220ms var(--r2-ease), background-color 220ms var(--r2-ease), border-color 220ms var(--r2-ease);
+}
+.r2-card:hover { transform: translateY(-2px); }
+.r2-card .r2-zoom { transition: transform 600ms var(--r2-ease); }
+.r2-card:hover .r2-zoom { transform: scale(1.03); }
+.r2-card .r2-arrow { transition: transform 180ms var(--r2-ease); }
+.r2-card:hover .r2-arrow { transform: translateX(3px); }
+
+/* Underline that draws on hover. */
+.r2-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 220ms var(--r2-ease);
+  padding-bottom: 2px;
+}
+.r2-link:hover { background-size: 100% 1.5px; }
+
+/* Hero entrance: once, on load. */
+@keyframes r2-enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes r2-photo {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: none; }
+}
+.r2-enter { animation: r2-enter 800ms var(--r2-ease) both; }
+.r2-enter-photo { animation: r2-photo 1100ms var(--r2-ease) both; }
+
+/* Partner logos scroll slowly; hover pauses them. */
+@keyframes r2-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.r2-marquee { animation: r2-marquee 45s linear infinite; }
+.r2-marquee-wrap:hover .r2-marquee,
+.r2-marquee-wrap[data-paused='true'] .r2-marquee { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .r2-enter,
+  .r2-enter-photo { animation: none; }
+  .r2-marquee { animation: none; }
+  .r2-btn,
+  .r2-card,
+  .r2-card .r2-zoom { transition: none; }
+  .r2-btn:hover,
+  .r2-card:hover { transform: none; }
+  .r2-card:hover .r2-zoom { transform: none; }
+}

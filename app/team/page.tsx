@@ -1,13 +1,16 @@
+import { ogImage } from '@/lib/seo'
 import type { Metadata } from 'next'
 import TeamPageClient from './team-client'
+import { getPublicTeam } from '@/lib/team-source'
+import { JsonLd, ORG_ID, breadcrumbJsonLd } from '@/lib/jsonld'
 
-export const dynamic = 'force-dynamic'
-export const revalidate = 0
+// Static: rendered once, re-rendered only when the team is changed in the admin (lib/cms-revalidate.ts).
+export const revalidate = false
 
 export const metadata: Metadata = {
   title: 'Our Team',
   description:
-    'Meet the multidisciplinary team of RMCL including public health researchers, M&E specialists, statisticians, ICT experts, policy consultants, and development professionals working across Bangladesh and internationally.',
+    "Meet RMCL's public health researchers, M&E specialists, statisticians, ICT experts and policy consultants working across Bangladesh and internationally.",
   keywords: [
     'RMCL Team',
     'Public Health Experts Bangladesh',
@@ -20,6 +23,7 @@ export const metadata: Metadata = {
     canonical: 'https://rm-consultants.asia/team',
   },
   openGraph: {
+    images: [ogImage],
     title: 'RMCL Team | Research & Development Experts',
     description:
       'Meet the multidisciplinary experts and consultants of RMCL working in public health, research, ICT, monitoring and evaluation, climate, and development sectors.',
@@ -28,6 +32,23 @@ export const metadata: Metadata = {
   },
 }
 
-export default function TeamPage() {
-  return <TeamPageClient />
+export default async function TeamPage() {
+  const { all } = await getPublicTeam()
+  return (
+    <>
+      <JsonLd
+        data={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'AboutPage',
+            name: 'Our Team',
+            url: 'https://rm-consultants.asia/team',
+            about: { '@id': ORG_ID },
+          },
+          breadcrumbJsonLd([['Team', '/team']]),
+        ]}
+      />
+      <TeamPageClient members={all} />
+    </>
+  )
 }

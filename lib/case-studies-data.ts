@@ -28,9 +28,9 @@ export const caseStudiesBySlug = {
   'csec-baseline-study-bangladesh': {
     metadata: {
       title:
-        'CSEC Baseline Study in Bangladesh | Research & Evaluation Case Study',
+        'CSEC Baseline Study in Bangladesh: Case Study',
       description:
-        'RMCL is implementing a mixed-method baseline assessment of the criminal justice system response to commercial sexual exploitation of children across four divisions of Bangladesh, combining case file review, surveys, KIIs, FGDs, and IDIs.',
+        'Mixed-method baseline of the criminal justice response to commercial sexual exploitation of children across four divisions of Bangladesh.',
     },
 
     title:
@@ -130,9 +130,9 @@ export const caseStudiesBySlug = {
   'krishak-smart-card-policy-technical-assistance': {
     metadata: {
       title:
-        'Krishak Smart Card Policy & Technical Assistance Case Study | RMCL',
+        'Krishak Smart Card Policy & Technical Assistance',
       description:
-        'RMCL provided policy, regulatory, operational, stakeholder engagement, and digital transformation support for the Krishak Smart Card initiative in Bangladesh.',
+        'How RMCL supported the Krishak Smart Card initiative with policy frameworks, stakeholder engagement and digital farmer service planning.',
     },
 
     title:
@@ -233,9 +233,9 @@ export const caseStudiesBySlug = {
   'hiv-key-population-research-bangladesh': {
     metadata: {
       title:
-        'HIV & Key Population Research in Bangladesh | RMCL Case Study',
+        'HIV & Key Population Research in Bangladesh',
       description:
-        'RMCL has supported HIV and key population research in Bangladesh involving mapping, field research, stakeholder engagement, data quality assurance, analysis, and evidence generation for public health planning.',
+        'HIV and key population research in Bangladesh: mapping, field research, stakeholder engagement and data quality assurance for public health planning.',
     },
 
     title:
@@ -335,9 +335,9 @@ export const caseStudiesBySlug = {
   'agriculture-baseline-survey-bangladesh': {
     metadata: {
       title:
-        'Agriculture Baseline Survey in Bangladesh | RMCL Case Study',
+        'Agriculture Baseline Survey in Bangladesh',
       description:
-        'RMCL has implemented agriculture baseline survey assignments in Bangladesh using household surveys, field supervision, data quality assurance, analytical review, and evidence generation for development programmes.',
+        'An agriculture baseline survey in Bangladesh: household surveys, field supervision, data quality assurance and analysis for programme planning.',
     },
 
     title:
@@ -438,9 +438,9 @@ export const caseStudiesBySlug = {
   'immunization-data-systems-bangladesh': {
     metadata: {
       title:
-        'Immunization Data Systems & EPI Case Study in Bangladesh | RMCL',
+        'Immunization Data Systems & EPI in Bangladesh',
       description:
-        'RMCL has supported assessment of immunization data systems in Bangladesh through data quality review, workflow assessment, stakeholder consultation, digital reporting analysis, and evidence generation.',
+        'Strengthening immunization data quality and EPI reporting in Bangladesh through data system review, quality assessment and recommendations.',
     },
 
     title:

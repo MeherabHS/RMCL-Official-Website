@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import { isAuthenticated } from '@/lib/auth'
 import { revalidatePath } from 'next/cache'
+import { refreshSite } from '@/lib/cms-revalidate'
+import { CMS_TAGS } from '@/lib/cms-data'
 import { updateInsightPostSchema } from '@/lib/validations'
 import { verifyCsrf } from '@/lib/security'
 
@@ -13,8 +15,7 @@ export const dynamic = 'force-dynamic'
  * AND all unstable_cache entries under the root layout in Next.js 16.
  */
 function bustInsightsCache(slug?: string) {
-  revalidatePath('/', 'layout')
-  revalidatePath('/insights', 'layout')
+  refreshSite(CMS_TAGS.insights)
   if (slug) revalidatePath(`/insights/${slug}`, 'page')
 }
 

@@ -6,7 +6,8 @@ import { getAboutItems, getInsightPosts } from '@/lib/cms-data'
 import type { Metadata } from 'next'
 import { siteUrl } from '@/lib/seo'
 // ISR: revalidate every 60 seconds (cache is also invalidated on admin save via revalidatePath)
-export const revalidate = 60
+// Rendered once and kept until an admin save clears it (lib/cms-revalidate.ts), so visits cost no rendering.
+export const revalidate = false
 export const metadata: Metadata = {
   alternates: {
     canonical: siteUrl,

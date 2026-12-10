@@ -4,15 +4,15 @@
 export const monitoringEvaluationServicePageData = {
   metadata: {
     title:
-      'Monitoring & Evaluation Consulting Services in Bangladesh',
+      'Monitoring & Evaluation Consulting Firm in Bangladesh',
     description:
-      'RMCL provides monitoring and evaluation consulting services in Bangladesh, including MEAL systems, third-party monitoring, baseline and endline studies, impact assessments, programme evaluations, and adaptive learning support.',
+      'MEAL systems, programme evaluations, third-party monitoring, baseline and endline studies and impact assessments for programmes in Bangladesh.',
   },
-  title: 'Monitoring & Evaluation Consulting Services in Bangladesh',
+  title: 'Monitoring & Evaluation Consulting Firm in Bangladesh',
   heroPill: 'MEAL & Evaluation',
   heroMetaLabel: 'RMCL MONITORING & EVALUATION',
   heroIntro:
-    'Research and Management Consultants Ltd. (RMCL) provides monitoring and evaluation consulting services in Bangladesh, including Monitoring, Evaluation, Accountability, and Learning (MEAL), programme evaluation, third-party monitoring, impact assessment, and results-based management support. RMCL applies internationally recognized evaluation frameworks, including OECD-DAC criteria, to help governments, development partners, NGOs, and donor-funded programmes improve performance, strengthen accountability, and support institutional learning.',
+    'Research and Management Consultants Ltd. (RMCL) is a monitoring and evaluation consulting firm in Bangladesh, providing Monitoring, Evaluation, Accountability, and Learning (MEAL), programme evaluation, third-party monitoring, impact assessment, and results-based management support. RMCL applies internationally recognized evaluation frameworks, including OECD-DAC criteria, to help governments, development partners, NGOs, and donor-funded programmes improve performance, strengthen accountability, and support institutional learning.',
   overviewParagraphs: [
     'RMCL supports governments, development partners, NGOs, donor-funded programmes, and institutional stakeholders through integrated Monitoring, Evaluation, Accountability, and Learning (MEAL) systems designed to strengthen programme oversight, improve implementation quality, and support evidence-based decision-making. The organization provides both strategic and operational evaluation support across public health, governance, agriculture, climate resilience, education, social protection, humanitarian response, and development sectors.',
     'RMCL’s evaluation approach combines quantitative and qualitative methodologies, participatory assessment techniques, real-time monitoring systems, and results-based management frameworks to generate reliable evidence for programme performance measurement and adaptive management. The organization emphasizes accountability, transparency, data quality, stakeholder participation, and learning-oriented evaluation systems.',

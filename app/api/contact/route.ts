@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
+import { clientIp } from '@/lib/security'
 
 export const runtime = 'nodejs'
 
@@ -15,12 +16,6 @@ const bodySchema = z.object({
 const RATE_WINDOW_MS = 15 * 60 * 1000
 const RATE_MAX = 5
 const submissionBuckets = new Map<string, number[]>()
-
-function getClientIp(request: Request): string {
-  const forwarded = request.headers.get('x-forwarded-for')
-  if (forwarded) return forwarded.split(',')[0]?.trim() || 'unknown'
-  return request.headers.get('x-real-ip') ?? 'unknown'
-}
 
 function allowRateLimit(ip: string): boolean {
   const now = Date.now()
@@ -95,7 +90,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: msg }, { status: 400 })
   }
 
-  const ip = getClientIp(request)
+  const ip = clientIp(request)
   if (!allowRateLimit(ip)) {
     return NextResponse.json(
       { error: 'Too many submissions. Please try again later.' },

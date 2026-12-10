@@ -3,6 +3,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import { isAuthenticated } from '@/lib/auth'
 import { revalidatePath } from 'next/cache'
+import { refreshSite } from '@/lib/cms-revalidate'
+import { CMS_TAGS } from '@/lib/cms-data'
 import { updateAboutItemSchema } from '@/lib/validations'
 import { verifyCsrf } from '@/lib/security'
 
@@ -16,8 +18,7 @@ const db = prisma as any
  * AND all unstable_cache entries under the root layout in Next.js 16.
  */
 function bustAboutCache(slug?: string) {
-  revalidatePath('/', 'layout')
-  revalidatePath('/about', 'layout')
+  refreshSite(CMS_TAGS.about)
   if (slug) revalidatePath(`/about/${slug}`, 'page')
 }
 

@@ -245,6 +245,16 @@ export function MonitoringEvaluationDetailPage() {
 
                 <div className="space-y-3">
                   <Link
+                    href="/services/evaluation"
+                    className="group flex items-start justify-between gap-3"
+                  >
+                    <span className="text-[13px] font-medium text-slate-700 leading-snug group-hover:text-[#1E90FF]">
+                      Independent Programme Evaluation
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0 mt-0.5 text-[#5DA9E9] group-hover:translate-x-0.5 transition-transform" />
+                  </Link>
+
+                  <Link
                     href="/service-lines/baseline-assessments"
                     className="group flex items-start justify-between gap-3"
                   >

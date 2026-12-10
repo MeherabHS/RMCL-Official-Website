@@ -3,11 +3,12 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { getAllCaseStudies } from '@/lib/case-studies-data'
 import { siteUrl } from '@/lib/seo'
+import { JsonLd, ORG_ID, breadcrumbJsonLd } from '@/lib/jsonld'
 
 export const metadata: Metadata = {
-  title: 'Case Studies | RMCL Bangladesh',
+  title: 'Research & Evaluation Case Studies',
   description:
-    'Explore RMCL case studies across research, monitoring and evaluation, public health, survey implementation, policy advisory, data systems, and development consulting in Bangladesh.',
+    'RMCL case studies in research, monitoring and evaluation, public health, surveys, policy advisory and data systems across Bangladesh.',
   alternates: {
     canonical: `${siteUrl}/case-studies`,
   },
@@ -18,6 +19,27 @@ export default function CaseStudiesPage() {
 
   return (
     <div className="min-h-screen bg-white">
+      <JsonLd
+        data={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: 'Research & Evaluation Case Studies',
+            url: `${siteUrl}/case-studies`,
+            publisher: { '@id': ORG_ID },
+            mainEntity: {
+              '@type': 'ItemList',
+              itemListElement: caseStudies.map((c, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                name: c.shortTitle,
+                url: `${siteUrl}/case-studies/${c.slug}`,
+              })),
+            },
+          },
+          breadcrumbJsonLd([['Case studies', '/case-studies']]),
+        ]}
+      />
       <section className="bg-[#F8FAFC] border-b border-[#D6E6F5]">
         <div className="max-w-5xl mx-auto px-6 lg:px-8 pt-14 pb-14">
           <span

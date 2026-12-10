@@ -62,6 +62,18 @@ export function verifyCsrf(request: NextRequest): boolean {
 }
 
 /**
+ * Client IP for rate limiting. Prefers X-Real-IP, which nginx sets from $remote_addr
+ * (see README), then the LAST X-Forwarded-For hop (added by our proxy). The first
+ * X-Forwarded-For entry is client-supplied, so keying on it lets attackers dodge limits.
+ */
+export function clientIp(request: Request): string {
+  const realIp = request.headers.get('x-real-ip')?.trim()
+  if (realIp) return realIp
+  const hops = request.headers.get('x-forwarded-for')?.split(',') ?? []
+  return hops[hops.length - 1]?.trim() || 'unknown'
+}
+
+/**
  * Rate limiter for general API endpoints.
  * Uses in-memory store (suitable for single-instance deployments).
  */

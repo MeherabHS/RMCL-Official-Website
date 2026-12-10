@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { validateCredentials, createSession } from '@/lib/auth'
 import { loginSchema } from '@/lib/validations'
-import { verifyCsrf, rateLimit } from '@/lib/security'
+import { verifyCsrf, rateLimit, clientIp } from '@/lib/security'
 
 export async function POST(request: NextRequest) {
-  const ip = request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || 'unknown'
+  const ip = clientIp(request)
 
   // CSRF check
   if (!verifyCsrf(request)) {
@@ -16,7 +16,9 @@ export async function POST(request: NextRequest) {
 
   // Rate limiting: 5 attempts per 15 minutes per IP
   const { allowed } = rateLimit(`login:${ip}`, 5, 15 * 60 * 1000)
-  if (!allowed) {
+  // Site-wide cap: stops brute force spread across many IPs (one admin account only).
+  const { allowed: globalAllowed } = rateLimit('login:all', 30, 15 * 60 * 1000)
+  if (!allowed || !globalAllowed) {
     return NextResponse.json(
       { error: 'Invalid credentials' },
       { status: 429 }

@@ -1,3 +1,4 @@
+import { ogImage } from '@/lib/seo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
     canonical: 'https://rm-consultants.asia/privacy',
   },
   openGraph: {
+    images: [ogImage],
     title: 'Privacy Policy | RMCL',
     description:
       'Privacy practices for the Research and Management Consultants Ltd (RMCL) website: what we collect, how we use it, and how to contact us.',

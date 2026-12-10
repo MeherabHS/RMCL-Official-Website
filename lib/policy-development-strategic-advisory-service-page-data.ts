@@ -4,9 +4,9 @@
 export const policyDevelopmentStrategicAdvisoryServicePageData = {
   metadata: {
     title:
-      'Policy Development & Strategic Advisory Services in Bangladesh',
+      'Policy & Strategic Advisory Services in Bangladesh',
     description:
-      'RMCL provides policy development and strategic advisory services in Bangladesh, including strategic planning, regulatory frameworks, governance analysis, institutional roadmaps, stakeholder consultation, and evidence-based policy support.',
+      'Evidence-based policy development, options analysis, reform roadmaps and strategic advisory aligned to government and development partner priorities.',
   },
   title: 'Policy Development & Strategic Advisory Services in Bangladesh',
   heroPill: 'Policy & Strategy',

@@ -39,6 +39,8 @@ export interface Service {
   ctaStrip: ServiceCtaStrip
   /** Local path under `/public` when set, e.g. `/assets/service-x.jpeg` */
   imagePath: string | null
+  /** Optional list of past assignments (insights / case studies) shown as links. */
+  relatedWork?: ServiceRelatedInsightLink[]
 }
 
 /** Homepage “service line” deep-dive pages (`/service-lines/[slug]`) — multi-paragraph overview. */

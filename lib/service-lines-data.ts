@@ -8,9 +8,9 @@ export const serviceLinesBySlug = {
   'baseline-assessments': {
     metadata: {
       title:
-        'Baseline, Midline & Endline Assessment Services in Bangladesh',
+        'Baseline, Midline & Endline Surveys in Bangladesh',
       description:
-        'RMCL provides baseline, midline, and endline assessment services in Bangladesh, including survey design, field data collection, programme evaluation, outcome measurement, data analysis, reporting, and evidence generation for donor-funded and development programmes.',
+        'Comparable baseline, midline and endline assessments: survey design, field data collection, quality assurance and analysis for donor-funded programmes.',
     },
 
     title:
@@ -104,7 +104,7 @@ export const serviceLinesBySlug = {
       title:
         'Survey & Data Collection Services in Bangladesh',
       description:
-        'RMCL provides survey and data collection services in Bangladesh, including questionnaire design, digital data collection, field team management, quality assurance, data validation, cleaning, and reporting for research, evaluation, and development programmes.',
+        'Questionnaire design, enumerator training, digital data collection, field supervision and quality assurance for research and evaluation in Bangladesh.',
     },
 
     title:
@@ -198,9 +198,9 @@ export const serviceLinesBySlug = {
   'feasibility-market-assessments': {
     metadata: {
       title:
-        'Feasibility Studies & Market Assessment Services in Bangladesh',
+        'Feasibility Studies & Market Assessment in Bangladesh',
       description:
-        'RMCL provides feasibility study and market assessment services in Bangladesh, including market research, demand assessment, stakeholder analysis, operational feasibility, institutional assessment, financial analysis, and evidence for investment and programme decisions.',
+        'Market size and demand assessment, stakeholder consultation, operational feasibility and risk analysis to inform investment and programme decisions.',
     },
 
     title:
@@ -297,7 +297,7 @@ export const serviceLinesBySlug = {
       title:
         'Third-Party Monitoring Services in Bangladesh',
       description:
-        'RMCL provides independent third-party monitoring services in Bangladesh, including field verification, beneficiary monitoring, infrastructure and activity verification, data quality checks, compliance monitoring, perception surveys, reporting, and implementation oversight for development programmes.',
+        'Independent third-party monitoring for donors and governments: field verification, compliance checks and reporting on programme delivery.',
     },
 
     title:

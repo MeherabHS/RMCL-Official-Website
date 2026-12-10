@@ -1,3 +1,4 @@
+import { ogImage } from '@/lib/seo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
+    images: [ogImage],
     title: 'Terms of Use | RMCL',
     description:
       'Terms governing use of the Research and Management Consultants Ltd (RMCL) website.',

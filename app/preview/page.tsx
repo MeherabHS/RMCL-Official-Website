@@ -8,6 +8,14 @@ export const metadata: Metadata = { title: 'All previews' }
 
 const DIRECTIONS = [
   {
+    letter: '3',
+    href: '/preview/r3',
+    name: 'Round 3: full site',
+    thesis: 'Bright blue kept as the hero colour; editorial, photograph-led pages for the whole site.',
+    signature: 'Headline with field photographs set into the type, a statement that fills in as you scroll, pinned sector chapters.',
+    mood: 'Bricolage Grotesque, Geist and Instrument Serif. Field photographs are licensed stand-ins until RMCL supplies its own.',
+  },
+  {
     letter: 'D',
     href: '/preview/results-chain',
     name: 'Results Chain',

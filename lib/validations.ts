@@ -14,21 +14,30 @@ export const slugSchema = z
   .max(200, 'Slug too long')
   .regex(slugRegex, 'Slug must be lowercase alphanumeric with hyphens only')
 
+/** Empty (auto-generate from title) or a valid slug; blocks "/" and ".." reaching URLs and cache paths. */
+const optionalSlug = slugSchema.or(z.literal(''))
+
+/** Site-relative image path (e.g. /uploads/x.webp) or empty. No external or protocol-relative URLs. */
+const imagePath = z
+  .string()
+  .max(500, 'Image path too long')
+  .regex(/^(\/(?!\/)[\w\-./]*)?$/, 'Image must be an uploaded file path like /uploads/name.webp')
+
 // ── About Item ────────────────────────────────────────────────────────────────
 
 export const createAboutItemSchema = z.object({
   title: z.string().min(1, 'Title is required').max(200, 'Title too long'),
   description: z.string().min(1, 'Description is required').max(2000, 'Description too long'),
-  image: z.string().max(500, 'Image path too long').optional().default(''),
-  slug: z.string().max(200).optional().default(''),
+  image: imagePath.optional().default(''),
+  slug: optionalSlug.optional().default(''),
   order: z.number().int().min(0).max(1000).optional(),
 })
 
 export const updateAboutItemSchema = z.object({
   title: z.string().min(1).max(200).optional(),
   description: z.string().min(1).max(2000).optional(),
-  image: z.string().max(500).optional(),
-  slug: z.string().max(200).optional(),
+  image: imagePath.optional(),
+  slug: slugSchema.optional(),
   order: z.number().int().min(0).max(1000).optional(),
   published: z.boolean().optional(),
 })
@@ -39,8 +48,8 @@ export const createInsightPostSchema = z.object({
   title: z.string().min(1, 'Title is required').max(300, 'Title too long'),
   summary: z.string().min(1, 'Summary is required').max(1000, 'Summary too long'),
   content: z.string().min(1, 'Content is required').max(50000, 'Content too long'),
-  image: z.string().max(500, 'Image path too long').optional().default(''),
-  slug: z.string().max(200).optional().default(''),
+  image: imagePath.optional().default(''),
+  slug: optionalSlug.optional().default(''),
   published: z.boolean().optional().default(true),
 })
 
@@ -48,8 +57,8 @@ export const updateInsightPostSchema = z.object({
   title: z.string().min(1).max(300).optional(),
   summary: z.string().min(1).max(1000).optional(),
   content: z.string().min(1).max(50000).optional(),
-  image: z.string().max(500).optional(),
-  slug: z.string().max(200).optional(),
+  image: imagePath.optional(),
+  slug: slugSchema.optional(),
   published: z.boolean().optional(),
 })
 

@@ -1,19 +1,20 @@
 import type { Metadata } from 'next'
 import { MonitoringEvaluationDetailPage } from '@/components/ui/monitoring-evaluation-detail-page'
-import { siteUrl } from '@/lib/seo'
+import { siteUrl, ogImage } from '@/lib/seo'
+import { monitoringEvaluationServicePageData } from '@/lib/monitoring-evaluation-service-page-data'
 
 export const metadata: Metadata = {
-  title: 'Monitoring & Evaluation Consulting Services in Bangladesh',
-  description:
-    'RMCL provides monitoring and evaluation consulting services in Bangladesh, including MEAL systems, third-party monitoring, baseline and endline studies, impact assessments, programme evaluations, and adaptive learning support.',
+  title: monitoringEvaluationServicePageData.metadata.title,
+  description: monitoringEvaluationServicePageData.metadata.description,
 
   alternates: {
     canonical: `${siteUrl}/services/monitoring-evaluation`,
   },
 
   openGraph: {
+    images: [ogImage],
     title:
-      'Monitoring & Evaluation Consulting Services in Bangladesh | RMCL',
+      'Monitoring & Evaluation Consulting Firm in Bangladesh | RMCL',
     description:
       'RMCL provides MEAL systems, programme evaluations, third-party monitoring, baseline and endline studies, impact assessments, and adaptive learning support in Bangladesh.',
     url: `${siteUrl}/services/monitoring-evaluation`,

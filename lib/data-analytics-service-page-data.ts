@@ -4,9 +4,9 @@
 export const dataAnalyticsServicePageData = {
   metadata: {
     title:
-      'Data Analytics & Reporting Services for Global Organizations',
+      'Data Analytics & Reporting Services in Bangladesh',
     description:
-      'RMCL provides data analytics and reporting services for organizations worldwide, including statistical analysis, GIS, dashboards, data visualization, automated reporting, predictive modelling, and decision-support solutions.',
+      'Statistical analysis, GIS, dashboards, automated reporting and predictive modelling that turn programme and survey data into decision-ready evidence.',
   },
   title: 'Data Analytics & Reporting Services for Global Organizations',
   heroPill: 'Data & Analytics',

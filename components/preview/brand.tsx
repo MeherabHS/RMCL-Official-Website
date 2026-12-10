@@ -6,7 +6,7 @@ export function Logo({ tone = 'color', className = 'h-9 w-auto', href = '#top' }
   const src = tone === 'white' ? '/assets/brand/rmcl-logo-white.png' : '/assets/rmcl-logo.png'
   return (
     <Link href={href} className="inline-flex shrink-0" aria-label="Research and Management Consultants Ltd, home">
-      <Image src={src} alt="" width={1200} height={381} priority className={className} />
+      <Image src={src} alt="" width={1200} height={381} preload className={className} />
     </Link>
   )
 }

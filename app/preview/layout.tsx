@@ -10,17 +10,20 @@ const barlow = Barlow({
   weight: ['400', '500', '600', '700'],
   variable: '--font-barlow',
   display: 'swap',
+  preload: false, // only rounds 1–2 use these; don't make every preview page (incl. round 3) download them up front
 })
 const barlowSemi = Barlow_Semi_Condensed({
   subsets: ['latin'],
   weight: ['500', '600', '700'],
   variable: '--font-barlow-semi',
   display: 'swap',
+  preload: false, // only rounds 1–2 use these; don't make every preview page (incl. round 3) download them up front
 })
 const sourceSerif = Source_Serif_4({
   subsets: ['latin'],
   variable: '--font-source-serif',
   display: 'swap',
+  preload: false, // only rounds 1–2 use these; don't make every preview page (incl. round 3) download them up front
 })
 
 export const metadata: Metadata = {

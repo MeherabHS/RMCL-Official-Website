@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { services, getServiceBySlug } from '@/lib/services-data'
 import { ServiceDetailPage } from '@/components/ui/service-detail-page'
 import { siteUrl } from '@/lib/seo'
+import { JsonLd, breadcrumbJsonLd, serviceJsonLd } from '@/lib/jsonld'
 
 type PageProps = {
   params: Promise<{ slug: string }>
@@ -44,5 +45,18 @@ export default async function ServiceSlugPage({ params }: PageProps) {
     notFound()
   }
 
-  return <ServiceDetailPage service={service} />
+  return (
+    <>
+      <JsonLd
+        data={[
+          serviceJsonLd({ path: `/services/${slug}`, name: service.title, description: service.metadata.description }),
+          breadcrumbJsonLd([
+            ['Services', '/#services'],
+            [service.title, `/services/${slug}`],
+          ]),
+        ]}
+      />
+      <ServiceDetailPage service={service} />
+    </>
+  )
 }

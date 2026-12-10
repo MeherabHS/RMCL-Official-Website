@@ -4,9 +4,9 @@
 export const trainingCapacityServicePageData = {
   metadata: {
   title:
-    'Training & Capacity Development Services in Bangladesh',
+    'Training & Capacity Development in Bangladesh',
   description:
-    'RMCL provides training and capacity development services in Bangladesh, including professional training, institutional capacity building, Training of Trainers, competency development, workforce readiness, and customized learning programmes.',
+    'Training needs assessments, curriculum development, Training of Trainers, leadership development and mentoring that build institutional capacity.',
 },
 
 title:

@@ -4,9 +4,9 @@
  */
 export const publicHealthServicePageData = {
   metadata: {
-    title: 'Public Health Research & Epidemiology Services in Bangladesh',
+    title: 'Public Health Research & Epidemiology in Bangladesh',
     description:
-      'RMCL provides public health research and epidemiology services in Bangladesh, including health systems assessments, HIV and SRHR studies, drug use research, prison health, surveys, programme evaluation, and evidence-based health advisory services.',
+      'Public health research in Bangladesh: health systems assessments, HIV and SRHR studies, drug use research, prison health, surveys and programme evaluation.',
   },
   title: 'Public Health and Epidemiology',
   heroIntro:

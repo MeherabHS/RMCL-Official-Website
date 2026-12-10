@@ -3,6 +3,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import { isAuthenticated } from '@/lib/auth'
 import { revalidatePath } from 'next/cache'
+import { refreshSite } from '@/lib/cms-revalidate'
+import { CMS_TAGS } from '@/lib/cms-data'
 import { createTeamMemberSchema } from '@/lib/validations'
 import { verifyCsrf } from '@/lib/security'
 
@@ -11,9 +13,7 @@ export const dynamic = 'force-dynamic'
 const db = prisma as any
 
 function bustTeamCache() {
-  revalidatePath('/team')
-  revalidatePath('/team', 'page')
-  revalidatePath('/', 'layout')
+  refreshSite(CMS_TAGS.team)
 }
 
 // GET — admin gets all (active + inactive), public gets active only

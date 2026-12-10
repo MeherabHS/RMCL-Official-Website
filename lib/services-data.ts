@@ -35,7 +35,7 @@ export const services = {
       'Data-driven policy briefs and technical reports for donor reporting',
     ],
     metadata: {
-      title: 'Public Health Research & Systems Strengthening | RMCL',
+      title: 'Public Health Research & Systems Strengthening',
       description:
         'RMCL delivers epidemiological research, surveillance systems, and programme evaluations for governments, UN agencies, and development partners.',
     },
@@ -49,7 +49,7 @@ export const services = {
         description: 'Case snapshot on EPI data quality and reporting improvements.',
       },
       aboutNote:
-        'RMCL has been operating in public health research since 1999, with field experience across Bangladesh and East Africa.',
+        'RMCL has been operating in public health research since 2018, with field experience across Bangladesh and East Africa.',
     },
     ctaStrip: {
       heading: 'Ready to commission public health research?',
@@ -86,9 +86,9 @@ export const services = {
       'Alignment with donor and national frameworks for inclusive growth',
     ],
     metadata: {
-      title: 'Livelihood Research & Economic Resilience Advisory | RMCL',
+      title: 'Livelihood Research & Economic Resilience Advisory',
       description:
-        'RMCL supports livelihoods programming with socio-economic assessments, resilience analysis, and inclusive enterprise research.',
+        'Livelihood and resilience assessments, socio-economic household studies, value chain analysis and livelihood programme evaluation in Bangladesh.',
     },
     sidebar: {
       ctaTitle: 'Discuss your livelihood or resilience assignment',
@@ -112,7 +112,7 @@ export const services = {
   'gender-equity': {
     title: 'Gender, Equity and Social Inclusion Research',
     description:
-      'RMCL designs gender-responsive research, GBV assessments, and social inclusion studies to support equitable programme design and policy action.',
+      'Gender-responsive research, GBV assessments and social inclusion studies that support equitable programme design and policy action.',
     overview:
       'RMCL supports governments, NGOs, and development partners in understanding gender, equity, protection, and inclusion challenges across health, education, livelihoods, and humanitarian settings. Our work generates evidence to improve access, accountability, and outcomes for vulnerable and marginalised communities — including women, girls, persons with disabilities, and conflict-affected populations.',
     coreServices: [
@@ -137,7 +137,7 @@ export const services = {
       'Actionable recommendations for inclusive, gender-responsive programming',
     ],
     metadata: {
-      title: 'Gender, Equity and Social Inclusion Research | RMCL',
+      title: 'Gender, Equity and Social Inclusion Research',
       description:
         'RMCL designs gender-responsive research, GBV assessments, and social inclusion studies to support equitable programme design and policy action.',
     },
@@ -161,7 +161,7 @@ export const services = {
   },
 
   'environment-climate': {
-    title: 'Climate Change & Environmental Research Consulting in Bangladesh',
+    title: 'Climate & Environmental Research in Bangladesh',
     description:
       'RMCL provides climate change and environmental research consulting in Bangladesh, including climate vulnerability assessment, adaptation research, resilience measurement, environmental baseline studies, disaster risk analysis, and environmental health assessment.',
     overview:
@@ -191,7 +191,7 @@ export const services = {
     metadata: {
       title: 'Climate Change & Environmental Research Consulting in Bangladesh',
       description:
-        'RMCL provides climate change and environmental research consulting in Bangladesh, including climate vulnerability assessments, adaptation research, resilience studies, environmental baselines, disaster risk analysis, and environmental health research.',
+        'Climate vulnerability assessments, adaptation and resilience research, environmental baselines and disaster risk analysis in Bangladesh.',
     },
     sidebar: {
       ctaTitle: 'Discuss your climate or environmental research assignment',
@@ -242,9 +242,9 @@ export const services = {
       'Coordination with vendors, in-house teams, and external advisors',
     ],
     metadata: {
-      title: 'Technology & Digital Solutions Advisory | RMCL',
+      title: 'Technology & Digital Solutions Advisory',
       description:
-        'RMCL delivers technology and digital systems advisory for development programmes, ICT implementation, and data platforms.',
+        'Digital and ICT strategy, data platform design, systems integration planning and technology programme monitoring for development programmes.',
     },
     sidebar: {
       ctaTitle: 'Discuss your technology or digital project',
@@ -266,7 +266,7 @@ export const services = {
   },
 
     'education-tvet-skills': {
-    title: 'Education, TVET & Workforce Development Consulting in Bangladesh',
+    title: 'Education, TVET & Skills Consulting in Bangladesh',
     description:
       'RMCL provides education, TVET, skills development, and workforce development consulting in Bangladesh, including labour market assessments, skills gap studies, competency analysis, training needs assessments, workforce readiness research, and programme evaluation.',
     overview:
@@ -296,7 +296,7 @@ export const services = {
     metadata: {
       title: 'Education, TVET & Workforce Development Consulting in Bangladesh',
       description:
-        'RMCL provides education, TVET, skills and workforce development consulting in Bangladesh, including labour market assessment, skills gap analysis, training needs assessment, employability research, competency review, and programme evaluation.',
+        'Labour market assessments, skills gap analysis, training needs assessments and evaluations of education and TVET programmes in Bangladesh.',
     },
     sidebar: {
       ctaTitle: 'Discuss your education, TVET, or workforce assignment',
@@ -315,6 +315,81 @@ export const services = {
       heading: 'Build stronger education, skills, and workforce programmes with evidence',
       body:
         'RMCL supports education, TVET, labour market, employability, and workforce development assignments from research design through analysis and strategic recommendations.',
+    },
+    imagePath: null,
+  },
+
+  evaluation: {
+    title: 'Independent Programme Evaluation Firm in Bangladesh',
+    description:
+      'RMCL is an independent evaluation firm in Bangladesh, conducting baseline, midline, endline, process, outcome and impact evaluations for development partners, UN agencies, NGOs and government programmes.',
+    overview:
+      'Research and Management Consultants Ltd. (RMCL) designs and delivers independent evaluations of development and humanitarian programmes in Bangladesh and East Africa. Evaluations are structured around the OECD-DAC criteria of relevance, coherence, effectiveness, efficiency, impact and sustainability, and combine household surveys, key informant interviews, focus group discussions and document review. RMCL has evaluated GBV prevention and protection work in the Rohingya refugee response in Cox’s Bazar and conducted a nationwide evaluation of employment-focused interventions for the Department of Social Services, producing findings suited to donor reporting, programme adaptation and policy decisions.',
+    coreServices: [
+      { icon: 'ClipboardList', label: 'Baseline, Midline & Endline Evaluations' },
+      { icon: 'LineChart', label: 'Outcome & Impact Evaluation' },
+      { icon: 'Search', label: 'Process & Formative Evaluation' },
+      { icon: 'Users', label: 'Mixed-Methods Field Assessment' },
+      { icon: 'Scale', label: 'OECD-DAC Criteria Evaluation' },
+      { icon: 'FileSearch', label: 'Evaluation Reports & Learning Briefs' },
+    ],
+    projectTypes: [
+      'Endline evaluations of humanitarian and protection programmes',
+      'National evaluations of livelihood and social protection interventions',
+      'Baseline assessments for justice, child protection and agriculture programmes',
+      'Outcome and sustainability assessments for programme close-out',
+    ],
+    relatedWork: [
+      {
+        href: '/insights/humanitarian-refugee-protection-and-community-resilience-endline-evaluation-at-rohingya-camps',
+        title: 'Refugee Protection & Community Resilience Endline Evaluation, Rohingya Camps',
+        description:
+          'Endline evaluation of a GBV-focused project in Cox’s Bazar, assessing effectiveness, outcomes and sustainability.',
+      },
+      {
+        href: '/insights/livelihood-national-evaluation-of-employment-centric-interventions',
+        title: 'National Evaluation of Employment-Centric Interventions',
+        description:
+          'Nationwide evaluation for the Department of Social Services of employment-focused livelihood and social protection interventions.',
+      },
+      {
+        href: '/case-studies/csec-baseline-study-bangladesh',
+        title: 'CSEC Baseline Study in Bangladesh',
+        description:
+          'Mixed-method baseline of the criminal justice system response to commercial sexual exploitation of children across four divisions.',
+      },
+      {
+        href: '/case-studies/agriculture-baseline-survey-bangladesh',
+        title: 'Agriculture Baseline Survey in Bangladesh',
+        description: 'Baseline survey and field research establishing starting-point evidence for programme comparison.',
+      },
+    ],
+    valueProps: [
+      'Independent of programme implementation, so findings stand up to donor and stakeholder scrutiny',
+      'Evaluation designs aligned with OECD-DAC criteria and donor reporting requirements',
+      'In-house field teams for household surveys, interviews and focus groups',
+      'Experience in humanitarian, refugee and hard-to-reach settings',
+    ],
+    metadata: {
+      title: 'Independent Programme Evaluation Firm in Bangladesh',
+      description:
+        'Independent baseline, endline, process and impact evaluations for donor, UN, NGO and government programmes in Bangladesh, using OECD-DAC criteria.',
+    },
+    sidebar: {
+      ctaTitle: 'Commission an evaluation',
+      ctaIntro:
+        'Share your terms of reference: RMCL can support evaluation design, inception, fieldwork, analysis and reporting.',
+      relatedInsight: {
+        href: '/services/monitoring-evaluation',
+        title: 'Monitoring & Evaluation Consulting',
+        description: 'MEAL systems, third-party monitoring and results-based management support.',
+      },
+      aboutNote:
+        'RMCL has been conducting research and evaluation assignments since 2018 from offices in Dhaka and Nairobi.',
+    },
+    ctaStrip: {
+      heading: 'Need an independent evaluation?',
+      body: 'Get in touch with our team to discuss your evaluation scope, timeline and reporting requirements.',
     },
     imagePath: null,
   },

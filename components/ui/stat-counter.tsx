@@ -30,19 +30,33 @@ export function StatCounter({
     margin: '0px 0px -12% 0px',
   })
 
-  const spring = useSpring(0, {
+  const spring = useSpring(value, {
     visualDuration: 2,
     bounce: 0,
   })
 
-  const [display, setDisplay] = useState(0)
+  // Server HTML (what crawlers and no-JS readers get) shows the real value, not 0.
+  const [display, setDisplay] = useState(value)
+  const armed = useRef(false)
 
   useMotionValueEvent(spring, 'change', (latest) => {
     setDisplay(Math.round(latest))
   })
 
+  // On the client, when motion is allowed and the number is still off screen,
+  // drop to 0 (the spring's change event updates the display) so it can count
+  // up once it scrolls into view.
   useEffect(() => {
-    if (isInView) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce || isInView) return
+    armed.current = true
+    spring.jump(0)
+    // Runs once after mount; isInView is read only for its initial value.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  useEffect(() => {
+    if (isInView && armed.current) {
       spring.set(value)
     }
   }, [isInView, value, spring])

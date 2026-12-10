@@ -6,7 +6,7 @@ export const digitalTransformationIctSolutionsServicePageData = {
   title:
     'Digital Transformation & ICT Solutions in Bangladesh',
   description:
-    'RMCL provides digital transformation and ICT solutions in Bangladesh, including management information systems, digital monitoring platforms, dashboards, workflow automation, database systems, data integration, and technology-enabled programme management.',
+    'Digital workflows, data platforms and ICT solutions that improve reliability, access and scale for governments, NGOs and development programmes.',
 },
 
 title:

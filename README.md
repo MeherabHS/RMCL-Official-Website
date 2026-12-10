@@ -304,6 +304,31 @@ server {
     # Allow large image uploads (up to 10MB)
     client_max_body_size 10M;
 
+    # Compress text responses (HTML, CSS, JS, JSON, SVG, XML)
+    gzip on;
+    gzip_proxied any;
+    gzip_types text/css application/javascript application/json image/svg+xml text/plain application/xml;
+
+    # Static files straight from disk: Node.js never sees these requests.
+    # Build assets have content-hashed names, uploads get unique names, so both can be cached for a year.
+    location /_next/static/ {
+        alias /var/www/rmcl/.next/static/;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        access_log off;
+    }
+    location /uploads/ {
+        alias /var/www/rmcl/public/uploads/;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        add_header X-Content-Type-Options nosniff;
+        access_log off;
+    }
+    location /assets/ {
+        alias /var/www/rmcl/public/assets/;
+        add_header Cache-Control "public, max-age=604800";
+        add_header X-Content-Type-Options nosniff;
+        access_log off;
+    }
+
     location / {
         proxy_pass http://localhost:3000;
         proxy_http_version 1.1;
@@ -455,6 +480,31 @@ server {
     listen 80;
     server_name your-domain.com www.your-domain.com;
     client_max_body_size 10M;
+
+    # Compress text responses (HTML, CSS, JS, JSON, SVG, XML)
+    gzip on;
+    gzip_proxied any;
+    gzip_types text/css application/javascript application/json image/svg+xml text/plain application/xml;
+
+    # Static files straight from disk: Node.js never sees these requests.
+    # Build assets have content-hashed names, uploads get unique names, so both can be cached for a year.
+    location /_next/static/ {
+        alias /var/www/rmcl/.next/static/;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        access_log off;
+    }
+    location /uploads/ {
+        alias /var/www/rmcl/public/uploads/;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        add_header X-Content-Type-Options nosniff;
+        access_log off;
+    }
+    location /assets/ {
+        alias /var/www/rmcl/public/assets/;
+        add_header Cache-Control "public, max-age=604800";
+        add_header X-Content-Type-Options nosniff;
+        access_log off;
+    }
 
     location / {
         proxy_pass http://localhost:3000;

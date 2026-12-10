@@ -32,6 +32,22 @@ const nextConfig = {
 
   async redirects() {
     return [
+      // Canonical host and scheme. These fire only when the proxy (nginx) passes the original
+      // scheme/host through (`proxy_set_header X-Forwarded-Proto $scheme;` and
+      // `proxy_set_header Host $host;`), so they cannot loop on HTTPS requests.
+      // A 301 in nginx itself is still the better place for the HTTP -> HTTPS hop.
+      {
+        source: '/:path*',
+        has: [{ type: 'header', key: 'x-forwarded-proto', value: 'http' }],
+        destination: 'https://rm-consultants.asia/:path*',
+        permanent: true,
+      },
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.rm-consultants.asia' }],
+        destination: 'https://rm-consultants.asia/:path*',
+        permanent: true,
+      },
       {
         source: '/services/health-economics',
         destination: '/services/livelihood',
@@ -53,12 +69,25 @@ const nextConfig = {
   // Other configurations
   reactStrictMode: true,
 
+  // Browsers reuse pages they already opened for this long when clicking around the site.
+  // 30s is the lowest Next allows for static pages (default 5 min), so admin edits show up quickly.
+  experimental: {
+    staleTimes: { dynamic: 0, static: 30 },
+  },
+
   // Prisma needs to be externalized for server-side usage
   serverExternalPackages: ['@prisma/client'],
 
   // Local assets only — no remote image hosts (see public/assets)
   images: {
     remotePatterns: [],
+    // 75 is the default; 90 is used for people's portraits, where compression artefacts show most
+    qualities: [75, 90],
+    // Keep resized images 30 days (default 4 hours) so the server rarely resizes the same file twice.
+    // CMS uploads get unique names; if a file in public/ is replaced under the same name, rename it or clear .next/cache/images.
+    minimumCacheTTL: 60 * 60 * 24 * 30,
+    // AVIF first (smallest photos), WebP for browsers without AVIF; each size is encoded once and cached.
+    formats: ['image/avif', 'image/webp'],
   },
 
   async headers() {
@@ -74,6 +103,17 @@ const nextConfig = {
             key: 'Permissions-Policy',
             value: 'camera=(), microphone=(), geolocation=()',
           },
+          // Browsers only honour this over HTTPS; no includeSubDomains so other subdomains are unaffected.
+          ...(isDev ? [] : [{ key: 'Strict-Transport-Security', value: 'max-age=31536000' }]),
+        ],
+      },
+      // The admin editor iframes its own live preview; allow same-origin framing for that route only.
+      // Listed after the catch-all so these values override it.
+      {
+        source: '/admin/preview/:path*',
+        headers: [
+          { key: 'Content-Security-Policy', value: contentSecurityPolicy().replace("frame-ancestors 'none'", "frame-ancestors 'self'") },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
         ],
       },
       // Cache uploaded images aggressively (immutable filenames with timestamps)

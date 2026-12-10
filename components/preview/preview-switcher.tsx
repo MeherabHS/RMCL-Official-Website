@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 const PREVIEWS = [
+  { href: '/preview/r3', label: 'Round 3 · Home' },
+  { href: '/preview/home', label: 'Round 2 · Home' },
   { href: '/preview/results-chain', label: 'D · Results Chain' },
   { href: '/preview/two-desks', label: 'E · Two Desks' },
   { href: '/preview/register', label: 'F · Register' },

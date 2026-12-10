@@ -4,6 +4,8 @@ import { prisma } from '@/lib/db'
 import { isAuthenticated } from '@/lib/auth'
 import { generateSlug } from '@/lib/slug'
 import { revalidatePath } from 'next/cache'
+import { refreshSite } from '@/lib/cms-revalidate'
+import { CMS_TAGS } from '@/lib/cms-data'
 import { createAboutItemSchema } from '@/lib/validations'
 import { verifyCsrf } from '@/lib/security'
 
@@ -30,8 +32,7 @@ async function markAboutInitialized() {
  * AND all unstable_cache entries under the root layout in Next.js 16.
  */
 function bustAboutCache() {
-  revalidatePath('/', 'layout')
-  revalidatePath('/about', 'layout')
+  refreshSite(CMS_TAGS.about)
 }
 
 // GET all about items — admin gets all (published + hidden), public gets published only

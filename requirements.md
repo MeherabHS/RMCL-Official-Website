@@ -12,7 +12,7 @@ Known Issues & Future Enhancements
 📊 Project Overview
 Company Information
 Name: Research & Management Consultants Ltd (RMCL)
-Established: 1999
+Established: 2018
 Services: Strategic Intelligence, Management Consulting, Research, Epidemiological Data Analysis
 Offices: Dhaka (Bangladesh HQ) & Nairobi (Kenya Regional Office)
 Website Purpose

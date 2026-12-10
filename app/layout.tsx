@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import SiteChrome from '../components/blocks/site-chrome'
-import { Inter } from 'next/font/google'
+import { inter } from '@/lib/fonts'
 import './globals.css'
 
 import Navigation from '../components/blocks/navigation'
@@ -9,6 +9,7 @@ import Footer from '../components/blocks/footer'
 import GoToTopButton from '../components/blocks/go-to-top-button'
 import PerfErrorFilter from '../components/blocks/perf-error-filter'
 import GoogleAnalytics from '../components/GoogleAnalytics'
+import { JsonLd, officeNodes } from '@/lib/jsonld'
 
 import {
   defaultDescription,
@@ -17,11 +18,6 @@ import {
   siteUrl,
 } from '@/lib/seo'
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
-  display: 'swap',
-})
 
 const logoUrl = `${siteUrl}/assets/rmcl-logo.png`
 
@@ -88,10 +84,17 @@ const organizationJsonLd = {
     },
   ],
 
+  // What RMCL is best known for first: public health, consulting, and baseline to endline assessments
   knowsAbout: [
-    'Research and evaluation',
     'Public health research',
+    'Epidemiology',
+    'HIV and key population research',
+    'Baseline, midline and endline assessments',
     'Monitoring, evaluation and learning',
+    'Programme evaluation',
+    'Third-party monitoring',
+    'Survey design and field data collection',
+    'Research and evaluation',
     'Development consulting',
     'Data analytics',
     'Policy and strategic advisory',
@@ -174,6 +177,9 @@ const organizationJsonLd = {
   ],
 },
 
+  // The two offices are declared as their own nodes below (officeNodes).
+  location: officeNodes.map((o) => ({ '@id': o['@id'] })),
+
   sameAs: [
     'https://bd.linkedin.com/company/rm-consultants-asia',
     'https://www.facebook.com/RM.Consultants.Ltd/',
@@ -202,7 +208,7 @@ export const metadata: Metadata = {
 
   title: {
     default: defaultTitle,
-    template: '%s | RMCL Bangladesh',
+    template: '%s | RMCL',
   },
 
   description: defaultDescription,
@@ -222,40 +228,21 @@ export const metadata: Metadata = {
   creator: 'Research and Management Consultants Ltd',
   publisher: 'Research and Management Consultants Ltd',
 
-  icons: {
-    icon: [
-      {
-        url: '/assets/rmcl-logo.png',
-        type: 'image/png',
-      },
-    ],
-    shortcut: '/assets/rmcl-logo.png',
-    apple: '/assets/rmcl-logo.png',
+  // Tab and home-screen icons come from app/icon.png and app/apple-icon.png (square globe mark, a few KB)
+  // instead of the 131 KB full logo every visit used to download.
+
+  // Site-wide fields only. Title, URL and description used to be set here too, so every page
+  // without its own openGraph block shared the homepage's; platforms now fall back to each
+  // page's own <title> and meta description. The share image is app/opengraph-image.png.
+  openGraph: {
+    siteName: 'Research and Management Consultants Ltd',
+    locale: 'en_US',
+    type: 'website',
   },
 
-  openGraph: {
-  title: 'Research & Management Consulting Firm in Bangladesh | RMCL',
-  description: defaultDescription,
-  url: siteUrl,
-  siteName: 'Research and Management Consultants Ltd',
-  locale: 'en_US',
-  type: 'website',
-  images: [
-    {
-      url: logoUrl,
-      width: 1200,
-      height: 630,
-      alt: 'Research and Management Consultants Ltd',
-    },
-  ],
-},
-
   twitter: {
-  card: 'summary_large_image',
-  title: 'Research & Management Consulting Firm in Bangladesh | RMCL',
-  description: defaultDescription,
-  images: [logoUrl],
-},
+    card: 'summary_large_image',
+  },
 
   robots: {
     index: true,
@@ -279,7 +266,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.className} scroll-smooth scroll-pt-28 md:scroll-pt-32`}
+      // Lets Next switch smooth scroll off during route changes; without it page navigations stop part-way down the new page
+      data-scroll-behavior="smooth"
+      className={`${inter.className} ${inter.variable} scroll-smooth scroll-pt-28 md:scroll-pt-32`}
     >
       <body style={{ margin: 0, padding: 0 }}>
         {/* Plain JSON-LD in the server HTML so every crawler (not only JS-rendering ones) reads it. */}
@@ -298,6 +287,8 @@ export default function RootLayout({
             __html: JSON.stringify(websiteJsonLd).replace(/</g, '\\u003c'),
           }}
         />
+
+        <JsonLd data={{ '@context': 'https://schema.org', '@graph': officeNodes }} />
 
         <GoogleAnalytics />
         <PerfErrorFilter />

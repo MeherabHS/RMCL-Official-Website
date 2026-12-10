@@ -4,13 +4,20 @@ import { getInsightBySlug } from '@/lib/cms-data'
 import { getInsight } from '@/lib/insights-data'
 import { CmsInsightDetailPage } from '@/components/ui/cms-insight-detail-page'
 import InsightDetailPage from '@/components/ui/insight-detail-page'
-import { siteUrl } from '@/lib/seo'
+import { metaDescription, siteUrl } from '@/lib/seo'
+import { JsonLd } from '@/lib/jsonld'
 
-// ISR: revalidate every 60 seconds
-export const revalidate = 60
+// Rendered once and kept until an admin save clears it (lib/cms-revalidate.ts), so visits cost no rendering.
+export const revalidate = false
 
 type PageProps = {
   params: Promise<{ slug: string }>
+}
+
+/** Absolute URL of a post's own image; null for the default placeholder the API stores when none is uploaded. */
+function postImageUrl(image: string): string | null {
+  if (!image || image === '/assets/img1.png' || !image.startsWith('/')) return null
+  return `${siteUrl}${image}`
 }
 
 export async function generateStaticParams() {
@@ -31,12 +38,24 @@ export async function generateMetadata({
   const dbInsight = await getInsightBySlug(slug)
 
   if (dbInsight) {
+    const image = postImageUrl(dbInsight.image)
     return {
       title: dbInsight.title,
-      description: dbInsight.summary,
+      description: metaDescription(dbInsight.summary),
 
       alternates: {
         canonical,
+      },
+
+      // New admin posts share with their own image and dates instead of the site defaults.
+      openGraph: {
+        type: 'article',
+        url: canonical,
+        title: dbInsight.title,
+        description: metaDescription(dbInsight.summary),
+        publishedTime: new Date(dbInsight.createdAt).toISOString(),
+        modifiedTime: new Date(dbInsight.updatedAt ?? dbInsight.createdAt).toISOString(),
+        ...(image && { images: [{ url: image, alt: dbInsight.title }] }),
       },
     }
   }
@@ -47,7 +66,7 @@ export async function generateMetadata({
   if (staticInsight) {
     return {
       title: staticInsight.title,
-      description: staticInsight.summary,
+      description: metaDescription(staticInsight.summary),
 
       alternates: {
         canonical,
@@ -80,7 +99,7 @@ export default async function InsightPage({
       '@type': 'Article',
       '@id': `${canonical}#article`,
       headline: dbInsight.title,
-      description: dbInsight.summary,
+      description: metaDescription(dbInsight.summary),
       url: canonical,
       mainEntityOfPage: {
         '@type': 'WebPage',
@@ -88,6 +107,8 @@ export default async function InsightPage({
       },
 
       datePublished: new Date(dbInsight.createdAt).toISOString(),
+      dateModified: new Date(dbInsight.updatedAt ?? dbInsight.createdAt).toISOString(),
+      ...(postImageUrl(dbInsight.image) && { image: postImageUrl(dbInsight.image) }),
 
       author: {
         '@type': 'Organization',
@@ -134,19 +155,8 @@ export default async function InsightPage({
 
     return (
       <>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(articleJsonLd),
-          }}
-        />
-
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(breadcrumbJsonLd),
-          }}
-        />
+        {/* JsonLd escapes "<" so admin-entered text can't close the script tag */}
+        <JsonLd data={[articleJsonLd, breadcrumbJsonLd]} />
 
         <CmsInsightDetailPage post={dbInsight} />
       </>
@@ -162,7 +172,7 @@ export default async function InsightPage({
       '@type': 'Article',
       '@id': `${canonical}#article`,
       headline: staticInsight.title,
-      description: staticInsight.summary,
+      description: metaDescription(staticInsight.summary),
       url: canonical,
 
       mainEntityOfPage: {

@@ -4,9 +4,9 @@
 export const technicalAssistancePmServicePageData = {
   metadata: {
   title:
-    'Technical Assistance & Project Management Services in Bangladesh',
+    'Technical Assistance & Project Management Services',
   description:
-    'RMCL provides technical assistance and project management services in Bangladesh, including implementation support, institutional strengthening, programme management, stakeholder coordination, technical advisory, and donor-funded project support.',
+    'Technical assistance and project management for government and donor programmes: work planning, implementation support, coordination and reporting.',
 },
 
 title:

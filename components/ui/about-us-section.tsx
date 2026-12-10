@@ -141,7 +141,6 @@ export default function AboutUsSection() {
               src="/assets/about-use2.png"
               alt="RMCL Research Intelligence"
               fill
-              priority
               sizes="(max-width: 1280px) 100vw, 340px"
               className="object-cover object-center"
             />

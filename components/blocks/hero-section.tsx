@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, type ReactNode } from 'react'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
@@ -55,7 +55,27 @@ function TrustedByArc({ flip = false }: { flip?: boolean }) {
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
-export default function HeroSection() {
+/**
+ * `bottomRamp` (default true, as on the live homepage) draws the white-to-blue fade into the
+ * blue services section. The round 3 preview turns it off because its next section is white.
+ */
+export default function HeroSection({
+  bottomRamp = true,
+  textInsetClassName,
+  wide = false,
+  media,
+  place = 'in Bangladesh',
+}: {
+  /** Replaces the right-hand photo (and its fades); the round 3 preview shows the photo inside the RMCL globe. */
+  media?: ReactNode
+  /** The headline's gradient place; a round 3 preview cycles it through where RMCL works. */
+  place?: ReactNode
+  bottomRamp?: boolean
+  /** Wider text column (60/40 instead of 55/45) and a wider paragraph; for pages whose text starts further in. */
+  wide?: boolean
+  /** Horizontal padding of the text column. Default is the live site's; a page with its own content column can align to it. */
+  textInsetClassName?: string
+} = {}) {
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
@@ -91,9 +111,9 @@ export default function HeroSection() {
         <div className="relative z-10 flex flex-col lg:flex-row">
           {/* Left — text content */}
           <div
-            className="flex flex-col justify-center w-full lg:w-[55%]
-                        px-6 sm:px-10 lg:pl-16 xl:pl-24 lg:pr-10
-                        pt-32 pb-8 sm:pt-36 lg:pt-24 lg:pb-14"
+            className={`flex flex-col justify-center w-full ${wide ? 'lg:w-[60%]' : 'lg:w-[55%]'}
+                        ${textInsetClassName ?? 'px-6 sm:px-10 lg:pl-16 xl:pl-24'} lg:pr-10
+                        pt-32 pb-8 sm:pt-36 lg:pt-24 lg:pb-14`}
           >
             {/* Headline */}
             <h1
@@ -103,15 +123,20 @@ export default function HeroSection() {
   style={mounted ? { animationDelay: '0.18s' } : {}}
 >
   Research &amp; Management Consulting{' '}
-  <span
-    className="text-transparent bg-clip-text"
-    style={{
-      backgroundImage:
-        'linear-gradient(135deg, #2B78B8 0%, #3BB1D9 100%)',
-    }}
-  >
-    in Bangladesh
-  </span>
+  {/* A custom place brings its own colour: gradient-clipped text can't fade or blur, so animated letters would stick */}
+  {typeof place === 'string' ? (
+    <span
+      className="text-transparent bg-clip-text"
+      style={{
+        backgroundImage:
+          'linear-gradient(135deg, #2B78B8 0%, #3BB1D9 100%)',
+      }}
+    >
+      {place}
+    </span>
+  ) : (
+    place
+  )}
 </h1>
 
             {/* Accent line */}
@@ -127,7 +152,7 @@ export default function HeroSection() {
             <p
               className={`${mounted ? 'rmcl-reveal' : ''}
                           text-[17px] leading-[1.78] text-[#64748b]
-                          max-w-[510px] mb-9`}
+                          ${wide ? 'max-w-[640px]' : 'max-w-[510px]'} mb-9`}
               style={mounted ? { animationDelay: '0.54s' } : {}}
             >
               RMCL provides research, monitoring and evaluation, public health, data analytics, policy advisory, technical assistance, digital transformation, and development consulting services for governments, NGOs, academia, development partners, and private-sector organizations in Bangladesh and internationally.
@@ -187,12 +212,13 @@ export default function HeroSection() {
           </div>
 
           {/* Right — architectural image */}
-          <div className="relative w-full h-[45vh] lg:h-auto lg:w-[45%] min-h-[45vh] lg:min-h-0 overflow-hidden">
+          <div className={`relative w-full h-[45vh] lg:h-auto ${wide ? 'lg:w-[40%]' : 'lg:w-[45%]'} min-h-[45vh] lg:min-h-0 overflow-hidden`}>
+            {media ?? (<>
             <Image
               src="/assets/hero-bg-v2.jpeg"
               alt="Modern high-rise office towers — visual context for RMCL global management consulting"
               fill
-              priority
+              preload
               sizes="(max-width: 1024px) 100vw, 45vw"
               className="object-cover"
               style={{ filter: 'brightness(0.90) saturate(0.70)' }}
@@ -212,10 +238,32 @@ export default function HeroSection() {
               className="absolute inset-x-0 bottom-0 h-32 pointer-events-none"
               style={{ background: 'linear-gradient(to bottom, transparent, white)' }}
             />
+            </>)}
           </div>
         </div>
 
         {/* ── Client marquee ─────────────────────────────────────────────── */}
+        <HeroMarquee mounted={mounted} />
+
+        {/* ── Transition: white → services blue ───────────────────────────── */}
+        {/* This block is the ONLY place where light and dark connect (compact ramp). */}
+        {bottomRamp && (
+          <div
+            className="relative z-10 w-full pointer-events-none"
+            style={{
+              height: '72px',
+              background: 'linear-gradient(to bottom, white 0%, #38BDF8 100%)',
+            }}
+          />
+        )}
+      </section>
+    </div>
+  )
+}
+
+/** "Trusted by Global Partners" and the scrolling partner logos; the round 3 blue hero reuses it as is. */
+export function HeroMarquee({ mounted = true }: { mounted?: boolean }) {
+  return (
         <div
           className={`${mounted ? 'rmcl-reveal' : ''} relative z-10 px-6 pt-5 pb-6`}
           style={mounted ? { animationDelay: '1.18s' } : {}}
@@ -272,17 +320,5 @@ export default function HeroSection() {
             </motion.div>
           </div>
         </div>
-
-        {/* ── Transition: white → services blue ───────────────────────────── */}
-        {/* This block is the ONLY place where light and dark connect (compact ramp). */}
-        <div
-          className="relative z-10 w-full pointer-events-none"
-          style={{
-            height: '72px',
-            background: 'linear-gradient(to bottom, white 0%, #38BDF8 100%)',
-          }}
-        />
-      </section>
-    </div>
   )
 }

@@ -99,6 +99,26 @@ export function ServiceDetailPage({ service }: { service: Service }) {
               </ul>
             </Section>
 
+            {service.relatedWork && service.relatedWork.length > 0 && (
+              <Section title="Selected Assignments">
+                <ul className="space-y-3">
+                  {service.relatedWork.map((w) => (
+                    <li key={w.href} className="p-4 rounded-xl border border-[#D6E6F5] bg-white">
+                      <Link
+                        href={w.href}
+                        className="text-[14.5px] font-medium text-slate-800 hover:text-[#3A8DCC]
+                                   transition-colors duration-150 inline-flex items-center gap-1.5"
+                      >
+                        {w.title}
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                      <p className="text-[13.5px] text-slate-500 leading-relaxed mt-1">{w.description}</p>
+                    </li>
+                  ))}
+                </ul>
+              </Section>
+            )}
+
             <Section title="Why RMCL">
               <ol className="space-y-3">
                 {service.valueProps.map((vp, i) => (

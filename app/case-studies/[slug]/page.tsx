@@ -5,7 +5,7 @@ import {
   getCaseStudyBySlug,
 } from '@/lib/case-studies-data'
 import { CaseStudyDetailPage } from '@/components/ui/case-study-detail-page'
-import { siteUrl } from '@/lib/seo'
+import { siteUrl, ogImage } from '@/lib/seo'
 
 type CaseStudyPageProps = {
   params: Promise<{
@@ -46,6 +46,7 @@ export async function generateMetadata({
     },
 
     openGraph: {
+    images: [ogImage],
       title: study.metadata.title,
       description: study.metadata.description,
       url: caseStudyUrl,

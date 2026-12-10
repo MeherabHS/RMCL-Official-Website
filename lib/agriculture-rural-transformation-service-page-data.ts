@@ -5,9 +5,9 @@
 export const agricultureRuralTransformationServicePageData = {
   metadata: {
   title:
-    'Agriculture & Rural Development Consulting Services in Bangladesh',
+    'Agriculture Consulting Services in Bangladesh',
   description:
-    'RMCL provides agriculture and rural development consulting services in Bangladesh, including baseline studies, farmer services, digital agriculture, rural livelihoods, policy support, stakeholder engagement, programme evaluation, and evidence generation.',
+    'Agriculture research and advisory in Bangladesh: farmer profiling, value chain analysis, digital agriculture planning and rural transformation evidence.',
 },
 
 title:

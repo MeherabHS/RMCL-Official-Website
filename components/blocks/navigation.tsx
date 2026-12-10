@@ -252,8 +252,9 @@ export default function Navigation() {
     <div className="pointer-events-none fixed top-5 left-0 right-0 z-50">
       <div className={`${innerNavWidthClass} pointer-events-auto`}>
         <motion.div
-          initial={{ y: -18, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
+          // No opacity: 0 here: the bar and its logo must paint on the first frame, not after the JS loads.
+          initial={{ y: -18 }}
+          animate={{ y: 0 }}
           transition={{
             duration: 0.48,
             ease: [0.22, 1, 0.36, 1],
@@ -281,9 +282,14 @@ export default function Navigation() {
                 className="inline-flex items-center rounded-xl bg-white/95 px-3 py-2
                            shadow-sm border border-white/10"
               >
+                {/* 480px copy (11 KB) of the 2345px master: this logo is the mobile LCP element */}
                 <motion.img
-                  src="/assets/rmcl-logo.png"
-                  alt="RMCL Logo"
+                  src="/assets/rmcl-logo-480.png"
+                  alt="Research and Management Consultants Ltd"
+                  width={480}
+                  height={152}
+                  fetchPriority="high"
+                  decoding="async"
                   animate={{
                     height: isScrolled ? '32px' : '38px',
                   }}
@@ -298,7 +304,7 @@ export default function Navigation() {
 
             {/* Desktop navigation */}
             <nav
-              className="hidden md:flex items-center gap-1"
+              className="hidden lg:flex items-center gap-1"
               aria-label="Primary navigation"
             >
               {navLinks.map((link) => {
@@ -554,7 +560,7 @@ export default function Navigation() {
                 whileTap={{
                   scale: 0.97,
                 }}
-                className="hidden md:block px-6 py-2.5 rounded-2xl text-[13px] font-semibold tracking-wide
+                className="hidden lg:block px-6 py-2.5 rounded-2xl text-[13px] font-semibold tracking-wide
                            text-white transition-shadow duration-200
                            bg-gradient-to-r from-[#38BDF8] to-[#1E90FF]
                            shadow-[0_6px_20px_rgba(30,144,255,0.35),inset_0_1px_0_rgba(255,255,255,0.25)]"
@@ -570,7 +576,7 @@ export default function Navigation() {
                 whileTap={{
                   scale: 0.92,
                 }}
-                className="md:hidden p-2 transition-colors rounded-lg
+                className="lg:hidden p-2 transition-colors rounded-lg
                            text-white/85 hover:text-[#38BDF8]"
                 style={{
                   background: 'rgba(255,255,255,0.06)',
