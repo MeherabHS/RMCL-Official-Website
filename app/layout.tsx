@@ -2,6 +2,9 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { inter } from '@/lib/fonts'
 import './globals.css'
+// The site's design (r3.css) loads here, not per page: the root 404 never received stylesheets imported
+// below the root layout. Its rules only target .r3* class names, so /admin is unaffected.
+import '@/components/preview3/r3.css'
 
 import PerfErrorFilter from '../components/blocks/perf-error-filter'
 import GoogleAnalytics from '../components/GoogleAnalytics'

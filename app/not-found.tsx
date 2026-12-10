@@ -1,6 +1,4 @@
 import type { Metadata } from 'next'
-// Imported here as well as in the shell: the root 404 is rendered outside app/(site) and did not get it otherwise
-import '@/components/preview3/r3.css'
 import { R3Shell } from '@/components/preview3/shell'
 import MotionRoot from '@/components/preview3/motion-root'
 import { ErrorView } from '@/components/preview3/error-view'

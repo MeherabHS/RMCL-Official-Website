@@ -88,7 +88,7 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link href="/contact" className={`r3-btn r3-liquid hidden min-h-[44px] text-[15px] sm:inline-flex ${light ? 'r3-btn-light' : 'r3-btn-blue'}`}>
+          <Link href="/contact" className={`r3-btn hidden min-h-[44px] text-[15px] sm:inline-flex ${light ? 'r3-btn-light' : 'r3-btn-blue'}`}>
             Start a project
             <span className="r3-btn-dot !h-7 !w-7" aria-hidden>
               <ArrowUpRight className="h-4 w-4" />
@@ -117,7 +117,7 @@ export default function Header() {
             ))}
           </nav>
           <div className="r3-wrap pb-10">
-            <Link href="/contact" onClick={() => setOpen(false)} className="r3-btn r3-btn-light r3-liquid w-full justify-center">
+            <Link href="/contact" onClick={() => setOpen(false)} className="r3-btn r3-btn-light w-full justify-center">
               Start a project
             </Link>
           </div>

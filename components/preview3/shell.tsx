@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import { inter } from '@/lib/fonts'
 import Header from './header'
 import { SiteFooter } from './sections'
-import './r3.css'
 
 /** Class that applies the round 3 font and styles (r3.css is scoped under .r3). */
 export const r3Root = `${inter.variable} r3`

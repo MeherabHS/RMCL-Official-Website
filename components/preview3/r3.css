@@ -184,12 +184,14 @@
   .r3-faq[open] .r3-faq-icon { transform: rotate(45deg); background: var(--blue); color: #fff; border-color: var(--blue); }
 
   /*
-   * Wave-liquid hover (header "Start a project", hero "Commence Consultation"): a layer of --liquid with a
-   * drifting wave edge sits below the button; on hover or keyboard focus it rises and fills the button, and
-   * the text turns --liquid-ink. The wave is a mask, so any colour works.
+   * Buttons fill with liquid. On hover or keyboard focus, every .r3-btn (and .r3-liquid on any other element)
+   * fills with a wave of --liquid: a layer with a drifting wave edge (a mask, so any colour) rises from below,
+   * the same wave as the water-fill status digits, and the text turns --liquid-ink. Each variant picks a fill
+   * that contrasts with it. Disabled buttons do not fill.
    */
-  .r3-liquid { --liquid: var(--navy); --liquid-ink: #fff; position: relative; overflow: hidden; isolation: isolate; }
-  .r3-liquid::before {
+  :is(.r3-btn, .r3-liquid) { --liquid: var(--navy); --liquid-ink: #fff; overflow: hidden; isolation: isolate; }
+  .r3-liquid { position: relative; }
+  :is(.r3-btn, .r3-liquid)::before {
     content: '';
     position: absolute;
     inset-inline: 0;
@@ -202,23 +204,28 @@
     transition: transform 0.9s cubic-bezier(0.45, 0, 0.25, 1);
     animation: r3-liquid-drift 1.6s linear infinite;
   }
-  .r3-liquid:hover::before,
-  .r3-liquid:focus-visible::before { transform: translateY(-100%); }
-  .r3-liquid:hover,
-  .r3-liquid:focus-visible { color: var(--liquid-ink); }
-  /* White button: brand blue rises; its blue arrow dot turns white so it stays visible */
-  .r3-btn-light.r3-liquid { --liquid: var(--blue); }
-  /* Its text and dot only turn white once the blue is about halfway up, so they never vanish on white */
-  .r3-btn-light.r3-liquid { transition: transform 200ms var(--ease), color 0.3s ease 0.3s; }
-  .r3-btn-light.r3-liquid .r3-btn-dot { transition: transform 260ms var(--ease), background-color 0.3s ease 0.3s, color 0.3s ease 0.3s; }
-  .r3-btn-light.r3-liquid:hover .r3-btn-dot,
-  .r3-btn-light.r3-liquid:focus-visible .r3-btn-dot { background: #fff; color: var(--blue); }
+  :is(.r3-btn, .r3-liquid):not(:disabled):is(:hover, :focus-visible)::before { transform: translateY(-100%); }
+  :is(.r3-btn, .r3-liquid):not(:disabled):is(:hover, :focus-visible) { color: var(--liquid-ink); }
+  .r3-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .r3-btn:disabled { cursor: not-allowed; opacity: 0.6; }
+  .r3-btn:disabled:hover { transform: none; }
+
+  /* Navy, white and outline buttons fill with brand blue; their arrow dot turns white so it stays visible */
+  :is(.r3-btn-dark, .r3-btn-light, .r3-btn-outline) { --liquid: var(--blue); }
+  :is(.r3-btn-dark, .r3-btn-light, .r3-btn-outline):not(:disabled):is(:hover, :focus-visible) .r3-btn-dot { background: #fff; color: var(--blue); }
+  /* Navy text on white: text and dot turn white only once the blue is about halfway up, so they never vanish */
+  :is(.r3-btn-light, .r3-btn-outline) { transition: transform 200ms var(--ease), color 0.3s ease 0.3s; }
+  :is(.r3-btn-light, .r3-btn-outline) .r3-btn-dot { transition: transform 260ms var(--ease), background-color 0.3s ease 0.3s, color 0.3s ease 0.3s; }
+
+  /* Outline: the quieter second button beside a blue one (navy text in a thin navy ring) */
+  .r3-btn-outline { background: transparent; color: var(--navy); box-shadow: inset 0 0 0 1.5px rgba(7, 26, 61, 0.24); }
+  .r3-btn-outline .r3-btn-dot { background: var(--navy); color: #fff; }
   @keyframes r3-liquid-drift { to { mask-position: 40px 0, 0 9px; } }
 
   @media (prefers-reduced-motion: reduce) {
     .r3-reveal { display: none; }
     .r3-wf-water, .r3-wf-wave { animation: none; }
-    .r3-liquid::before { animation: none; transition: none; }
+    :is(.r3-btn, .r3-liquid)::before { animation: none; transition: none; }
     .r3-faq::details-content, .r3-faq-icon { transition: none; }
     .r3-marquee, .r3-globe, .r3-globe-tile { animation: none; }
     .r3-btn, .r3-btn .r3-btn-dot, .r3-zoom-frame img, .r3-lift, .r3-case .r3-case-arrow { transition: none; }

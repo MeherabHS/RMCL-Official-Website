@@ -2,9 +2,8 @@
 
 import { useState, useEffect, type ReactNode } from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
+import { ButtonLink } from '@/components/preview3/ui'
 import { DEFAULT_PARTNER_LOGO_SIZE_PX, partners } from '@/lib/partners-data'
 import { HOMEPAGE_STATS } from '@/lib/stats-data'
 import { StatCounter } from '@/components/ui/stat-counter'
@@ -141,22 +140,19 @@ export default function HeroSection({
               RMCL provides research, monitoring and evaluation, public health, data analytics, policy advisory, technical assistance, digital transformation, and development consulting services for governments, NGOs, academia, development partners, and private-sector organizations in Bangladesh and internationally.
             </p>
 
-            {/* CTA */}
+            {/* CTAs: the header's "Start a project" already links to /contact on every page, so the hero offers the
+                two kinds of proof buyers check first, the people and the work. Same pill buttons as the header,
+                filling with a liquid wave on hover (.r3-btn in components/preview3/r3.css). */}
             <div
-              className={`${mounted ? 'rmcl-reveal' : ''} mb-12`}
+              className={`${mounted ? 'rmcl-reveal' : ''} mb-12 flex flex-wrap items-center gap-4`}
               style={mounted ? { animationDelay: '0.70s' } : {}}
             >
-              {/* Points to the team, not contact: the header's "Start a project" already goes to /contact on every
-                  page, and buyers judge consultancies on their people first. Solid brand blue; on hover a navy
-                  wave rises through it (.r3-liquid in components/preview3/r3.css) */}
-              <Link
-                href="/team"
-                className="r3-liquid group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl
-                           font-semibold text-[14px] tracking-wide text-white bg-[#1E90FF]"
-              >
+              <ButtonLink href="/team" variant="blue">
                 Meet our team
-                <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform duration-150" />
-              </Link>
+              </ButtonLink>
+              <ButtonLink href="/case-studies" variant="outline">
+                See our work
+              </ButtonLink>
             </div>
 
             {/* HR divider */}

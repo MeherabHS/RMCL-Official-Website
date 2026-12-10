@@ -195,8 +195,8 @@ export function Prose({ paragraphs, t = 'white', lead = true }: { paragraphs: st
   )
 }
 
-/** Solid pill button with the round arrow. */
-export function ButtonLink({ href, children, variant = 'blue' }: { href: string; children: ReactNode; variant?: 'blue' | 'dark' | 'light' }) {
+/** Pill button with the round arrow; fills with a liquid wave on hover (.r3-btn in r3.css). Outline is the quieter one. */
+export function ButtonLink({ href, children, variant = 'blue' }: { href: string; children: ReactNode; variant?: 'blue' | 'dark' | 'light' | 'outline' }) {
   return (
     <Link href={href} className={`r3-btn r3-btn-${variant}`}>
       {children}
