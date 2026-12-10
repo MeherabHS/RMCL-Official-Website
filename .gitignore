@@ -29,3 +29,8 @@ RMCL-Website-main/
 # OS
 .DS_Store
 Thumbs.db
+
+# Resized image copies made at build time (scripts/build-images.mjs)
+public/_img/
+# Contact form keys (Brevo API key): never commit
+deploy/contact-keys.conf

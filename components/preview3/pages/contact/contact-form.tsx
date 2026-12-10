@@ -4,9 +4,9 @@ import { useRef, useState } from 'react'
 import { ArrowUpRight, CheckCircle2, Loader2 } from 'lucide-react'
 
 /**
- * Same submit mechanism as the live form (components/ui/contact-page.tsx): POST /api/contact with
- * fullName, organization, email, phone, subject, message and the _gotcha honeypot. Field rules
- * mirror the API's zod schema (app/api/contact/route.ts) so errors show under each field first.
+ * POSTs fullName, organization, email, phone, subject, message and the _gotcha honeypot as JSON to /api/contact.
+ * On the server nginx answers that itself and sends the email through Brevo (deploy/rmcl-contact.js); the
+ * Brevo key stays on the server. Field rules mirror that script's checks.
  */
 type Fields = { fullName: string; organization: string; email: string; phone: string; subject: string; message: string }
 const empty: Fields = { fullName: '', organization: '', email: '', phone: '', subject: '', message: '' }
@@ -93,8 +93,9 @@ export default function ContactForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...form, phone: form.phone || '', _gotcha: honeypot }),
       })
-      const data = (await res.json().catch(() => ({}))) as { error?: string }
-      if (!res.ok) {
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string }
+      // Only an explicit { ok: true } counts as sent (a redirect or an HTML page is a failure)
+      if (!res.ok || data.ok !== true) {
         setStatus('error')
         setServerError(data.error || 'We could not send your message because the server did not respond. Please try again, or email info@rm-consultants.asia directly.')
         return

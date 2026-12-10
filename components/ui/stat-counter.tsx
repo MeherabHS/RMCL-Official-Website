@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef, type CSSProperties } from 'react'
-import { useInView, useSpring, useMotionValueEvent } from 'framer-motion'
+import { useInView, useSpring, useMotionValueEvent } from 'motion/react'
 import { cn } from '@/lib/utils'
 
 export type StatCounterProps = {

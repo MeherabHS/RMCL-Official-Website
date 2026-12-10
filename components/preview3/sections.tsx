@@ -3,6 +3,7 @@ import Link from './r3-link'
 import { ArrowUpRight } from 'lucide-react'
 import type { WorkItem } from '@/components/preview3/pages/case-studies/shared'
 import { RmclGlobe } from './globe'
+import ReportCover from './report-cover'
 
 /* ── Work: case studies as editorial rows on navy ─────────────────────────── */
 
@@ -30,9 +31,13 @@ export function Work({ items }: { items: WorkItem[] }) {
             <li key={c.href} className="border-b border-white/15">
               <Link
                 href={c.href}
-                className="r3-case grid gap-5 py-6 md:grid-cols-[4rem_1.4fr_1fr_3.25rem] md:items-center md:gap-8 md:px-3 md:py-7"
+                className="r3-case grid gap-5 py-6 md:grid-cols-[4rem_4.5rem_1.4fr_1fr_3.25rem] md:items-center md:gap-8 md:px-3 md:py-7"
               >
                 <span className="text-[14px] font-medium tabular-nums text-white/55">{String(i + 1).padStart(2, '0')}</span>
+                {/* The report cover when there is a real one; the empty cell keeps the columns aligned */}
+                <span className="hidden md:block">
+                  {c.cover && <ReportCover title={c.title} kind={c.kind} cover={c.cover} sizes="72px" className="w-[4.5rem] border-white/20" />}
+                </span>
                 <span>
                   <span className="block text-[13px] font-semibold uppercase tracking-[0.12em] text-[#7FD3FF]">{c.kind}</span>
                   <span className="display mt-3 block text-[clamp(1.6rem,2.8vw,2.6rem)] font-semibold !leading-[1.05]">{c.title}</span>

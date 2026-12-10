@@ -78,7 +78,7 @@ export const r3CaseStudy = (slug: string) => {
 /** Every case study, with round 3 wording, for listings (index page, homepage "Work", prev/next links). */
 export const r3CaseStudies = () => getAllCaseStudies().map((s) => ({ ...s, ...R3_WORDING[s.slug] }))
 
-/** One piece of RMCL's work: a case study (/case-studies) or a CMS report post (/insights). */
+/** One piece of RMCL's work: a case study (/case-studies) or a report (/insights). */
 export type WorkItem = { href: string; title: string; kind: string; type: string; where?: string; cover?: string | null }
 
 /**

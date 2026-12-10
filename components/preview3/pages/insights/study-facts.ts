@@ -1,15 +1,13 @@
 /**
- * "Study at a glance" facts for the CMS insight posts, keyed by post slug. Every value is printed on the
+ * "Study at a glance" facts for the reports, keyed by report slug. Every value is printed on the
  * report's cover (public/uploads, shown as each post's image) or stated in the post's own text on the live
  * site; nothing is estimated. Posts without an entry simply show no panel.
  *
- * Kept in code rather than the database so the facts ship with the design; move them into the CMS if
- * editors need to change them.
  *
  * Krishak Smart Card scale: about 22 million farmer families. Verified 10 Dec 2026 against the live site
  * (the needs-assessment post says 22 million twice; the technology post says 22 million in its title)
- * and public reporting on the PARTNER-era card (22 million IDs; 2.27 crore farmers). The technology
- * post's "25 million" (summary and overview) matches no source and should be corrected in the CMS.
+ * and public reporting on the PARTNER-era card (22 million IDs; 2.27 crore farmers). The old technology
+ * post's "25 million" matched no source; the site now says about 22 million everywhere.
  */
 export type StudyFacts = {
   /** Report title as printed on the cover */

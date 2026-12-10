@@ -16,7 +16,6 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "react-jsx",
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./*"]
     },
@@ -25,8 +24,7 @@
         "name": "next"
       }
     ],
-    "target": "ES2017",
-    "ignoreDeprecations": "6.0"
+    "target": "ES2017"
   },
   "include": [
     "next-env.d.ts",

@@ -11,8 +11,8 @@ export interface TeamMember {
   expertise: string[]
 }
 
-/** Leadership order on the Team page (round 1/round 3 content list); imported as "featured" in this order. */
-export const LEAD_IDS = ['furkan-hossain', 'may-maloba', 'fakhrul-hasan', 'golam-rahman', 'tajul-islam', 'kapil-ahmed', 'lutfunnaher-shimul', 'mobasharul-islam']
+/** Who gets a leadership card on the Team page. Order comes from `members` below (the live site's order). */
+export const LEAD_IDS = ['furkan-hossain', 'may-maloba', 'tajul-islam', 'kapil-ahmed', 'fakhrul-hasan', 'lutfunnaher-shimul', 'golam-rahman', 'mobasharul-islam']
 
 export const members: TeamMember[] = [
   {

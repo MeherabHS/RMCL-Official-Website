@@ -5,7 +5,7 @@ import { P } from '@/components/preview3/photos'
 import type { TeamMember } from '@/lib/team-data'
 import { ProfileModalRoot, ProfileTrigger } from './profile-modal'
 
-/** Leaders get the large cards; everyone else is listed below. Data comes from lib/team-source.ts. */
+/** Leaders get the large cards; everyone else is listed below. People are listed in lib/team-data.ts order (the live site's). */
 export default function TeamPage({ leads, rest }: { leads: TeamMember[]; rest: TeamMember[] }) {
 
   return (

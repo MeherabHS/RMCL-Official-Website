@@ -47,6 +47,8 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
               <button type="button" onClick={() => retry()} className="ge-btn">
                 Try again
               </button>
+              {/* A full page load on purpose: the app itself crashed, so client-side navigation can't be trusted */}
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
               <a href="/" className="ge-btn ge-btn-dark">
                 Back to the homepage
               </a>

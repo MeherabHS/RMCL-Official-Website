@@ -90,8 +90,14 @@ export function PageHero({
         </div>
         {aside && !photo && <div>{aside}</div>}
         {photo && (
-          <div className={`relative aspect-[4/3] overflow-hidden rounded-[22px] lg:max-h-[460px] lg:w-full ${frameClass(photo)}`}>
-            <Image src={photo.src} alt={photo.alt} fill preload sizes="(min-width: 1024px) 36vw, 100vw" className={imgClass(photo)} />
+          <div
+            className={`relative overflow-hidden rounded-[22px] ${frameClass(photo)} ${
+              photo.portrait
+                ? 'aspect-[3/4] w-full max-w-[400px] lg:h-[460px] lg:w-auto lg:max-w-none lg:justify-self-end'
+                : 'aspect-[4/3] lg:max-h-[460px] lg:w-full'
+            }`}
+          >
+            <Image src={photo.src} alt={photo.alt} fill preload sizes={photo.portrait ? "400px" : "(min-width: 1024px) 36vw, 100vw"} className={imgClass(photo)} />
           </div>
         )}
       </div>

@@ -6,8 +6,7 @@
 import type { ReactNode } from 'react'
 import Link from '@/components/preview3/r3-link'
 import { safeHref } from '@/lib/insight-format'
-import { insightsData } from '@/lib/insights-data'
-import type { InsightPostData } from '@/lib/cms-data'
+import { REPORT_ORDER, REPORT_STUDIES } from './report-studies'
 
 export type InsightItem = {
   slug: string
@@ -18,17 +17,12 @@ export type InsightItem = {
   date?: Date | null
 }
 
-export function staticInsightItems(): InsightItem[] {
-  return Object.entries(insightsData).map(([slug, v]) => ({ slug, category: v.category, title: v.title, summary: v.summary }))
-}
-
-export function cmsInsightItems(posts: InsightPostData[]): InsightItem[] {
-  return posts.map((p) => ({ slug: p.slug, category: 'Research Insight', title: p.title, summary: p.summary, image: p.image, date: p.createdAt }))
-}
-
-/** null = CMS not set up (use static), array = CMS is the source (may be empty). */
-export function insightItems(posts: InsightPostData[] | null): InsightItem[] {
-  return posts === null ? staticInsightItems() : cmsInsightItems(posts)
+/** The nine reports (report-studies.ts) as list items, titled "Sector: title". */
+export function insightItems(): InsightItem[] {
+  return REPORT_ORDER.map((slug) => {
+    const r = REPORT_STUDIES[slug]
+    return { slug, category: 'Report', title: `${r.kind}: ${r.shortTitle}`, summary: r.summary, image: r.cover }
+  })
 }
 
 export function formatDate(d?: Date | string | null) {

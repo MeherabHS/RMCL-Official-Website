@@ -5,7 +5,6 @@ import { CASE_STUDY_FAQS } from '@/components/preview3/pages/services/faqs'
 import { ArrowRight } from 'lucide-react'
 import Link from '@/components/preview3/r3-link'
 import { r3CaseStudies, workItems } from '@/components/preview3/pages/case-studies/shared'
-import { getInsightPosts } from '@/lib/cms-data'
 import { insightItems } from '@/components/preview3/pages/insights/content'
 import { CloseCta } from '@/components/preview3/ui'
 import { Stripes } from '@/components/preview3/sections'
@@ -19,22 +18,19 @@ export const metadata: Metadata = r3Meta(
   'Research & Evaluation Case Studies',
   'RMCL case studies and reports in research, monitoring and evaluation, public health, surveys, policy advisory and data systems across Bangladesh.',
 )
-// Rendered once and kept until an admin save clears it (lib/cms-revalidate.ts): the reports come from the CMS.
-export const revalidate = false
 
 /** Featured first: the assignment with RMCL's own report cover. */
 const FEATURED = 'krishak-smart-card-policy-technical-assistance'
 
 /**
- * Our work, case studies and CMS reports in one place (the old /insights index redirects here): a title band
+ * Our work, case studies and reports in one place (the old /insights index redirects here): a title band
  * with the logo's three stripes, one featured assignment (cover + study profile), then everything else as a
  * cover grid. Each report links to its own /insights/<slug> page, so no article URL changed.
  */
-export default async function CaseStudiesIndexR3() {
+export default function CaseStudiesIndexR3() {
   const studies = r3CaseStudies()
-  const posts = await getInsightPosts().catch(() => null)
   const featured = studies.find((c) => c.slug === FEATURED) ?? studies[0]
-  const rest = workItems(insightItems(posts)).filter((w) => w.href !== `/case-studies/${featured.slug}`)
+  const rest = workItems(insightItems()).filter((w) => w.href !== `/case-studies/${featured.slug}`)
 
   return (
     // data-hero-tone="light": the header shows its solid style over this white title band

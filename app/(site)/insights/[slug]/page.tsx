@@ -3,27 +3,27 @@ import { r3Meta } from '@/components/preview3/seo'
 import { JsonLd, ORG_ID, breadcrumbJsonLd } from '@/lib/jsonld'
 import { metaDescription, siteUrl } from '@/lib/seo'
 import { notFound } from 'next/navigation'
-import { getInsightBySlug, getInsightPosts } from '@/lib/cms-data'
 import { getInsight, insightsData } from '@/lib/insights-data'
 import { R3InsightArticle } from '@/components/preview3/pages/insights/article'
 import { P } from '@/components/preview3/photos'
-import { isPlaceholderImage } from '@/components/preview3/photos'
-import { formatDate, insightItems, relatedServices } from '@/components/preview3/pages/insights/content'
+import { insightItems, relatedServices } from '@/components/preview3/pages/insights/content'
 import { STUDY_FACTS } from '@/components/preview3/pages/insights/study-facts'
+import { REPORT_ORDER, REPORT_STUDIES } from '@/components/preview3/pages/insights/report-studies'
+import { CaseStudyView } from '@/components/preview3/pages/case-studies/case-study-view'
+import { Accent } from '@/components/preview3/ui'
 
-// Rendered once and kept until an admin save clears it (lib/cms-revalidate.ts), so visits cost no rendering.
-export const revalidate = false
+export const dynamicParams = false
 
 type PageProps = { params: Promise<{ slug: string }> }
 
-export async function generateStaticParams() {
-  return Object.keys(insightsData).map((slug) => ({ slug }))
+export function generateStaticParams() {
+  return [...Object.keys(insightsData), ...REPORT_ORDER].map((slug) => ({ slug }))
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
-  const db = await getInsightBySlug(slug).catch(() => null)
-  if (db) return r3Meta(`/insights/${slug}`, db.title, metaDescription(db.summary), 'article')
+  const rs = REPORT_STUDIES[slug]
+  if (rs) return r3Meta(`/insights/${slug}`, rs.shortTitle, metaDescription(rs.summary), 'article')
   const st = getInsight(slug)
   if (st) return r3Meta(`/insights/${slug}`, st.title, metaDescription(st.summary), 'article')
   return { title: 'Insight', robots: { index: false, follow: false } }
@@ -33,24 +33,28 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function InsightDetail({ params }: PageProps) {
   const { slug } = await params
-  const db = await getInsightBySlug(slug).catch(() => null)
-  const st = db ? null : getInsight(slug)
-  if (!db && !st) notFound()
+  // The nine reports use the case-study layout; the older static insights keep the article layout
+  const rs = REPORT_STUDIES[slug]
+  const st = rs ? null : getInsight(slug)
+  if (!rs && !st) notFound()
 
-  const title = db ? db.title : st!.title
-  const summary = db ? db.summary : st!.summary
-  const category = db ? 'Research Insight' : st!.category
-  const date = db ? formatDate(db.createdAt) : null
-  // CMS post images are report covers: shown whole as a document (see R3InsightArticle), not as a photo
-  const cover = db && !isPlaceholderImage(db.image) ? db.image : null
+  const title = rs ? rs.shortTitle : st!.title
+  const summary = rs ? rs.summary : st!.summary
+  const category = rs ? 'Report' : st!.category
+  const cover = rs ? rs.cover : null
   const photo = P.officeWall
   const facts = STUDY_FACTS[slug]
   const services = relatedServices(`${title} ${summary} ${slug}`)
 
-  const posts = await getInsightPosts().catch(() => null)
-  const more = insightItems(posts)
+  const more = insightItems()
     .filter((i) => i.slug !== slug)
     .slice(0, 3)
+
+  const at = REPORT_ORDER.indexOf(slug)
+  const near = (d: number) => {
+    const s = REPORT_ORDER[(at + d + REPORT_ORDER.length) % REPORT_ORDER.length]
+    return { href: `/insights/${s}`, title: REPORT_STUDIES[s].shortTitle }
+  }
 
   return (
     <>
@@ -62,7 +66,6 @@ export default async function InsightDetail({ params }: PageProps) {
             headline: title,
             description: summary,
             url: `${siteUrl}/insights/${slug}`,
-            ...(db ? { datePublished: new Date(db.createdAt).toISOString() } : {}),
             ...(cover ? { image: `${siteUrl}${cover}` } : {}),
             author: { '@id': ORG_ID },
             publisher: { '@id': ORG_ID },
@@ -86,19 +89,47 @@ export default async function InsightDetail({ params }: PageProps) {
           ]),
         ]}
       />
-      <R3InsightArticle
-        slug={slug}
-        title={title}
-        summary={summary}
-        label={date ? `${category} · ${date}` : category}
-        photo={photo}
-        cover={cover}
-        facts={facts}
-        content={db ? db.content : undefined}
-        staticInsight={st ?? undefined}
-        services={services}
-        more={more}
-      />
+      {rs ? (
+        <CaseStudyView
+          label="Report"
+          kind={rs.kind}
+          shortTitle={rs.shortTitle}
+          title={facts?.report ?? rs.shortTitle}
+          summary={rs.summary}
+          facts={[
+            ['Client', facts?.commissionedBy],
+            ['Funded by', facts?.funder],
+            ['Where', facts?.coverage ?? 'Bangladesh'],
+            ['Published', facts?.published],
+          ]
+            .filter((r): r is [string, string] => Boolean(r[1]))
+            .map(([label, value]) => ({ label, value }))}
+          cover={rs.cover}
+          sections={{ challenge: rs.challenge, role: rs.role, method: rs.method, activities: rs.examined, outputs: rs.outputs, value: rs.value }}
+          activitiesTitle={
+            <>
+              {rs.examinedTitle[0]} <Accent>{rs.examinedTitle[1]}</Accent>
+            </>
+          }
+          relatedServices={rs.relatedServices}
+          prev={near(-1)}
+          next={near(1)}
+          noun="report"
+        />
+      ) : (
+        <R3InsightArticle
+          slug={slug}
+          title={title}
+          summary={summary}
+          label={category}
+          photo={photo}
+          cover={cover}
+          facts={facts}
+          staticInsight={st ?? undefined}
+          services={services}
+          more={more}
+        />
+      )}
     </>
   )
 }

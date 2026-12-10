@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { r3Meta } from '@/components/preview3/seo'
-import { getInsightPosts } from '@/lib/cms-data'
 import { insightItems } from '@/components/preview3/pages/insights/content'
 import HeroSection from '@/components/blocks/hero-section'
 import { HeroReveal } from '@/components/preview3/hero-reveal'
@@ -21,18 +20,13 @@ export const metadata: Metadata = r3Meta(
   { absolute: 'Research, Evaluation & Consulting Firm in Bangladesh | RMCL' },
   'Research, evaluation and public health consulting in Bangladesh: baseline to endline assessments, M&E and surveys for government and international clients.',
 )
-// Rendered once and kept until an admin save clears it (lib/cms-revalidate.ts), so visits cost no rendering.
-export const revalidate = false
 
 /**
  * Round 3 homepage, the chosen design: the live site's hero (white, office photo on the right) with the
  * globe zoom intro and the cycling place in the headline. Becomes the site's homepage at rollout.
  * Field photographs elsewhere are licensed stand-ins (components/preview3/photo-credits.json).
  */
-export default async function PreviewHomeR3() {
-  const posts = await getInsightPosts().catch(() => null)
-  const insights = insightItems(posts)
-
+export default function PreviewHomeR3() {
   return (
     <>
       {/* The globe zoom intro: tiles open onto the hero, then the view zooms through one */}
@@ -50,7 +44,7 @@ export default async function PreviewHomeR3() {
       <Intro />
       <ServicesIndex />
       <Sectors />
-      <Work items={workItems(insights)} />
+      <Work items={workItems(insightItems())} />
       <Offices />
       <FaqSection faqs={HOME_FAQS} id="home-faq" />
       <CloseCta />

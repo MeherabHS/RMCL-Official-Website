@@ -1,15 +1,18 @@
 import type { MetadataRoute } from 'next'
 import { siteUrl } from '@/lib/seo'
-import { getAboutItems, getInsightPosts } from '@/lib/cms-data'
+import { REPORT_ORDER } from '@/components/preview3/pages/insights/report-studies'
 import { getAllServiceLineSlugs } from '@/lib/service-lines-data'
 import { getAllCaseStudySlugs } from '@/lib/case-studies-data'
 import { getAllServiceSlugs } from '@/lib/services-data'
 
 /**
  * Date the site's page content was last revised (titles, descriptions and copy in lib/*-data.ts).
- * Bump it whenever that content changes; CMS insights use their own createdAt.
+ * Bump it whenever that content changes.
  */
 const CONTENT_UPDATED = new Date('2026-12-10')
+
+// Written once at build time (static export)
+export const dynamic = 'force-static'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Dynamic practice-area service routes from lib/services-data.ts
@@ -132,23 +135,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     }))
 
-  const cmsPosts = await getInsightPosts()
-
-  const cmsInsightRoutes: MetadataRoute.Sitemap =
-    (cmsPosts ?? []).map((post) => ({
-      url: `${siteUrl}/insights/${post.slug}`,
-      lastModified: post.updatedAt ?? post.createdAt,
+  const reportRoutes: MetadataRoute.Sitemap =
+    REPORT_ORDER.map((slug) => ({
+      url: `${siteUrl}/insights/${slug}`,
+      lastModified: CONTENT_UPDATED,
       changeFrequency: 'monthly',
       priority: 0.7,
     }))
-
-  // CMS "About" pages (round 3 serves each at /about/<slug>)
-  const aboutRoutes: MetadataRoute.Sitemap = ((await getAboutItems()) ?? []).map((item) => ({
-    url: `${siteUrl}/about/${item.slug}`,
-    lastModified: CONTENT_UPDATED,
-    changeFrequency: 'monthly',
-    priority: 0.5,
-  }))
 
   const { insightsData } = await import('@/lib/insights-data')
 
@@ -168,8 +161,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...serviceLineRoutes,
     ...caseStudyRoutes,
     ...staticInsightRoutes,
-    ...cmsInsightRoutes,
-    ...aboutRoutes,
+    ...reportRoutes,
   ]
 
   return Array.from(

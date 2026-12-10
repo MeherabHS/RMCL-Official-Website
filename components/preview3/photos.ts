@@ -6,7 +6,7 @@
  * `position` is a Tailwind object-position class for frames that need a specific crop.
  */
 /** `fit: 'contain'` marks a report cover: shown whole on a light panel, never cropped to fill. */
-export type Photo = { src: string; alt: string; position?: string; fit?: 'contain' }
+export type Photo = { src: string; alt: string; position?: string; fit?: 'contain'; /** A 3:4 portrait photo: page heroes show it whole in a matching frame instead of cropping it */ portrait?: boolean }
 
 /** Classes for an <Image fill> showing this photo: covers sit whole and padded, photos fill. */
 export const imgClass = (p: Photo) => (p.fit === 'contain' ? 'object-contain p-[6%]' : `object-cover ${p.position ?? ''}`)
@@ -15,7 +15,7 @@ export const frameClass = (p: Photo) => (p.fit === 'contain' ? 'bg-[#EEF3F9]' : 
 
 export const P = {
   // RMCL offices
-  officeValues: { src: '/assets/hero-bg-v2.jpeg', alt: 'The values wall in the RMCL office in Dhaka', position: 'object-[center_35%]' },
+  officeValues: { src: '/assets/hero-bg-v2.jpeg', alt: 'The values wall in the RMCL office in Dhaka', position: 'object-[center_35%]', portrait: true },
   officeWall: { src: '/assets/about-use2.png', alt: 'RMCL office wall reading: together we deliver results where data drives decisions', position: 'object-[center_45%]' },
 
   // RMCL's own sector images (live homepage)

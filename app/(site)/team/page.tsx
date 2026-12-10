@@ -4,7 +4,7 @@ import { FaqSection } from '@/components/preview3/faq'
 import { TEAM_FAQS } from '@/components/preview3/pages/services/faqs'
 import TeamPage from '@/components/preview3/pages/team/team-page'
 import { HeroReveal } from '@/components/preview3/hero-reveal'
-import { getPublicTeam } from '@/lib/team-source'
+import { LEAD_IDS, members as all } from '@/lib/team-data'
 import { JsonLd, ORG_ID, breadcrumbJsonLd } from '@/lib/jsonld'
 import { siteUrl } from '@/lib/seo'
 
@@ -14,11 +14,11 @@ export const metadata: Metadata = r3Meta(
   "Meet RMCL's public health researchers, M&E specialists, statisticians, ICT experts and policy consultants working across Bangladesh and internationally.",
 )
 
-// Rendered once and kept until an admin save clears it (lib/cms-revalidate.ts), so visits cost no rendering.
-export const revalidate = false
+// The team lives in lib/team-data.ts, in the live site's order; LEAD_IDS picks who gets a leadership card
+const leads = all.filter((m) => LEAD_IDS.includes(m.id))
+const rest = all.filter((m) => !LEAD_IDS.includes(m.id))
 
-export default async function TeamPageR3() {
-  const { all, leads, rest } = await getPublicTeam()
+export default function TeamPageR3() {
   return (
     <>
       {/* Navy cover: the team hero is bright blue itself */}

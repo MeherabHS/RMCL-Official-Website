@@ -6,6 +6,9 @@ import { getServiceModel, serviceSlugs } from '@/components/preview3/pages/servi
 
 type PageProps = { params: Promise<{ slug: string }> }
 
+// Static export: only the slugs above exist
+export const dynamicParams = false
+
 export function generateStaticParams() {
   return serviceSlugs().map((slug) => ({ slug }))
 }

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, type ReactNode } from 'react'
 import Image from 'next/image'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { ButtonLink } from '@/components/preview3/ui'
 import { DEFAULT_PARTNER_LOGO_SIZE_PX, partners } from '@/lib/partners-data'
 import { HOMEPAGE_STATS } from '@/lib/stats-data'
