@@ -41,8 +41,7 @@ export default async function PreviewHomeR3() {
         <HeroSection
           bottomRamp={false}
           wide
-          // The live hero's gradient colours for the place
-          place={<ShiftingPlace gradient={['#2B78B8', '#3BB1D9']} />}
+          place={<ShiftingPlace />}
           // Same left edge as .r3-wrap (20 / 40 / 64px inside a centred 1440px column), so the hero text lines up with the logo
           textInsetClassName="px-5 md:px-10 lg:pl-[max(40px,calc((100%_-_1440px)/2_+_40px))] xl:pl-[max(64px,calc((100%_-_1440px)/2_+_64px))]"
         />

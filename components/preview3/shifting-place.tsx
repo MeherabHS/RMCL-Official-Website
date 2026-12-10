@@ -10,19 +10,9 @@ const PLACES = ['in Bangladesh', 'in Kenya', 'in East Africa', 'worldwide']
 /**
  * The hero headline's place, cycling. The leaving phrase is pulled right, toward the globe, letter by
  * letter from its last letter; the next slides in from the left. The first place is what the server renders.
- * Reduced motion: the first place, static.
- * `gradient` colours the letters from the first colour to the second, left to right (one solid colour per
- * letter, so the fade and blur still work, which gradient-clipped text would not allow).
+ * Reduced motion: the first place, static. Colour comes from the surrounding text (brand blue in the hero).
  */
-export function ShiftingPlace({
-  startAfter = 4500,
-  every = 3500,
-  gradient,
-}: {
-  startAfter?: number
-  every?: number
-  gradient?: [string, string]
-}) {
+export function ShiftingPlace({ startAfter = 4500, every = 3500 }: { startAfter?: number; every?: number }) {
   const still = useReducedMotion()
   const [i, setI] = useState(0)
 
@@ -54,7 +44,6 @@ export function ShiftingPlace({
             <motion.span
               key={k}
               className="relative whitespace-pre"
-              style={gradient && { color: `color-mix(in srgb, ${gradient[1]} ${Math.round((k / Math.max(all.length - 1, 1)) * 100)}%, ${gradient[0]})` }}
               initial={{ left: -24, opacity: 0, filter: 'blur(6px)' }}
               animate={{
                 left: 0,

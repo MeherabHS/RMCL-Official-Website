@@ -183,9 +183,42 @@
   .r3-faq-icon { transition: transform 0.3s var(--ease), background-color 0.2s, color 0.2s; }
   .r3-faq[open] .r3-faq-icon { transform: rotate(45deg); background: var(--blue); color: #fff; border-color: var(--blue); }
 
+  /*
+   * Wave-liquid hover (header "Start a project", hero "Commence Consultation"): a layer of --liquid with a
+   * drifting wave edge sits below the button; on hover or keyboard focus it rises and fills the button, and
+   * the text turns --liquid-ink. The wave is a mask, so any colour works.
+   */
+  .r3-liquid { --liquid: var(--navy); --liquid-ink: #fff; position: relative; overflow: hidden; isolation: isolate; }
+  .r3-liquid::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    height: calc(100% + 10px);
+    z-index: -1;
+    background: var(--liquid);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5 V10 H0 Z'/%3E%3C/svg%3E") 0 0 / 40px 10px repeat-x, linear-gradient(#000, #000) 0 9px / 100% 100% no-repeat;
+    /* Even ease over 0.9s so the wave is seen travelling up through the button, not jumping to full */
+    transition: transform 0.9s cubic-bezier(0.45, 0, 0.25, 1);
+    animation: r3-liquid-drift 1.6s linear infinite;
+  }
+  .r3-liquid:hover::before,
+  .r3-liquid:focus-visible::before { transform: translateY(-100%); }
+  .r3-liquid:hover,
+  .r3-liquid:focus-visible { color: var(--liquid-ink); }
+  /* White button: brand blue rises; its blue arrow dot turns white so it stays visible */
+  .r3-btn-light.r3-liquid { --liquid: var(--blue); }
+  /* Its text and dot only turn white once the blue is about halfway up, so they never vanish on white */
+  .r3-btn-light.r3-liquid { transition: transform 200ms var(--ease), color 0.3s ease 0.3s; }
+  .r3-btn-light.r3-liquid .r3-btn-dot { transition: transform 260ms var(--ease), background-color 0.3s ease 0.3s, color 0.3s ease 0.3s; }
+  .r3-btn-light.r3-liquid:hover .r3-btn-dot,
+  .r3-btn-light.r3-liquid:focus-visible .r3-btn-dot { background: #fff; color: var(--blue); }
+  @keyframes r3-liquid-drift { to { mask-position: 40px 0, 0 9px; } }
+
   @media (prefers-reduced-motion: reduce) {
     .r3-reveal { display: none; }
     .r3-wf-water, .r3-wf-wave { animation: none; }
+    .r3-liquid::before { animation: none; transition: none; }
     .r3-faq::details-content, .r3-faq-icon { transition: none; }
     .r3-marquee, .r3-globe, .r3-globe-tile { animation: none; }
     .r3-btn, .r3-btn .r3-btn-dot, .r3-zoom-frame img, .r3-lift, .r3-case .r3-case-arrow { transition: none; }

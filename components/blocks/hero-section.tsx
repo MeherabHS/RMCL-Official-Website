@@ -2,6 +2,7 @@
 
 import { useState, useEffect, type ReactNode } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { DEFAULT_PARTNER_LOGO_SIZE_PX, partners } from '@/lib/partners-data'
@@ -10,9 +11,6 @@ import { StatCounter } from '@/components/ui/stat-counter'
 
 // ── Marquee ───────────────────────────────────────────────────────────────────
 
-/** Matches navbar desktop CTA hover glow */
-const CTA_HOVER_SHADOW =
-  '0 12px 32px rgba(56,189,248,0.32), 0 8px 24px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.2)'
 
 /** Cyan arc with transparent ends — sits above/below the “Trusted by” block */
 function TrustedByArc({ flip = false }: { flip?: boolean }) {
@@ -120,20 +118,8 @@ export default function HeroSection({
   style={mounted ? { animationDelay: '0.18s' } : {}}
 >
   Research &amp; Management Consulting{' '}
-  {/* A custom place brings its own colour: gradient-clipped text can't fade or blur, so animated letters would stick */}
-  {typeof place === 'string' ? (
-    <span
-      className="text-transparent bg-clip-text"
-      style={{
-        backgroundImage:
-          'linear-gradient(135deg, #2B78B8 0%, #3BB1D9 100%)',
-      }}
-    >
-      {place}
-    </span>
-  ) : (
-    place
-  )}
+  {/* The place in brand blue (a custom place, like the cycling one, inherits it) */}
+  <span className="text-[#1E90FF]">{place}</span>
 </h1>
 
             {/* Accent line */}
@@ -160,18 +146,15 @@ export default function HeroSection({
               className={`${mounted ? 'rmcl-reveal' : ''} mb-12`}
               style={mounted ? { animationDelay: '0.70s' } : {}}
             >
-              <motion.a
+              {/* Solid brand blue; on hover a navy wave rises through it (.r3-liquid in components/preview3/r3.css) */}
+              <Link
                 href="/contact"
-                whileHover={{ scale: 1.02, boxShadow: CTA_HOVER_SHADOW }}
-                whileTap={{ scale: 0.97 }}
-                className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl
-                           font-semibold text-[14px] tracking-wide text-white transition-shadow duration-200
-                           bg-gradient-to-r from-[#38BDF8] to-[#1E90FF]
-                           shadow-[0_6px_20px_rgba(30,144,255,0.35),inset_0_1px_0_rgba(255,255,255,0.25)]"
+                className="r3-liquid group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl
+                           font-semibold text-[14px] tracking-wide text-white bg-[#1E90FF]"
               >
                 Commence Consultation
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform duration-150" />
-              </motion.a>
+              </Link>
             </div>
 
             {/* HR divider */}
