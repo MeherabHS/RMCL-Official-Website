@@ -17,7 +17,7 @@ export type Tone = 'white' | 'paper' | 'blue' | 'navy'
 const TONE: Record<Tone, { bg: string; text: string; label: string; body: string; line: string; accent: string }> = {
   white: { bg: 'r3-aurora', text: 'text-[#071A3D]', label: 'text-[#0B63CE]', body: 'text-[#5B6782]', line: 'border-[#DBE3EF]', accent: 'text-[#1E90FF]' },
   paper: { bg: 'r3-aurora r3-aurora-alt', text: 'text-[#071A3D]', label: 'text-[#0B63CE]', body: 'text-[#5B6782]', line: 'border-[#DBE3EF]', accent: 'text-[#1E90FF]' },
-  blue: { bg: 'bg-[#1E90FF]', text: 'text-white', label: 'text-[#071A3D]', body: 'text-[#071A3D]', line: 'border-white/35', accent: 'text-[#071A3D]' },
+  blue: { bg: 'r3-on-blue bg-[#1E90FF]', text: 'text-white', label: 'text-[#071A3D]', body: 'text-[#071A3D]', line: 'border-white/35', accent: 'text-[#071A3D]' },
   navy: { bg: 'bg-[#071A3D]', text: 'text-white', label: 'text-[#7FD3FF]', body: 'text-white/75', line: 'border-white/15', accent: 'text-[#7FD3FF]' },
 }
 export const tone = (t: Tone) => TONE[t]
@@ -52,7 +52,7 @@ export function PageHero({
   children?: ReactNode
 }) {
   return (
-    <section className="relative overflow-hidden bg-[#1E90FF] text-white">
+    <section className="r3-on-blue relative overflow-hidden bg-[#1E90FF] text-white">
       <div
         aria-hidden
         className="pointer-events-none absolute -right-[20%] -top-[40%] h-[100vh] w-[70vw] rounded-full"
@@ -226,7 +226,7 @@ export function CloseCta({
   action?: string
 }) {
   return (
-    <section aria-labelledby="r3-close-title" className="relative overflow-hidden bg-[#1E90FF] text-white">
+    <section aria-labelledby="r3-close-title" className="r3-on-blue relative overflow-hidden bg-[#1E90FF] text-white">
       <div
         aria-hidden
         className="pointer-events-none absolute -bottom-[40%] -left-[10%] h-[100vh] w-[70vw] rounded-full"

@@ -133,7 +133,7 @@ export default function ContactPage() {
             </div>
           </article>
 
-          <article className="flex flex-col overflow-hidden rounded-[24px] bg-[#1E90FF] text-white">
+          <article className="r3-on-blue flex flex-col overflow-hidden rounded-[24px] bg-[#1E90FF] text-white">
             {/* No photo of the Nairobi office yet: a licensed Kenya field stand-in (see photo-credits.json) */}
             <div className="relative h-[180px] md:h-[200px]">
               <Image src={P.dialogueKe.src} alt={P.dialogueKe.alt} fill sizes="(min-width: 1024px) 34vw, 100vw" className="object-cover" />

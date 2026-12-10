@@ -218,6 +218,16 @@
   :is(.r3-btn-light, .r3-btn-outline) { transition: transform 200ms var(--ease), color 0.3s ease 0.3s; }
   :is(.r3-btn-light, .r3-btn-outline) .r3-btn-dot { transition: transform 260ms var(--ease), background-color 0.3s ease 0.3s, color 0.3s ease 0.3s; }
 
+  /*
+   * On a brand-blue surface (.r3-on-blue) a blue fill would melt into the background, so the fills flip:
+   * navy buttons fill white (text turns navy), white buttons fill navy (text turns white). Text and arrow dot
+   * change only once the fill is about halfway up, so the label never disappears.
+   */
+  .r3-on-blue .r3-btn-dark { --liquid: #fff; --liquid-ink: var(--navy); transition: transform 200ms var(--ease), color 0.3s ease 0.3s; }
+  .r3-on-blue .r3-btn-light { --liquid: var(--navy); --liquid-ink: #fff; }
+  .r3-on-blue :is(.r3-btn-dark, .r3-btn-light) .r3-btn-dot { transition: transform 260ms var(--ease), background-color 0.3s ease 0.3s, color 0.3s ease 0.3s; }
+  .r3-on-blue :is(.r3-btn-dark, .r3-btn-light):not(:disabled):is(:hover, :focus-visible) .r3-btn-dot { background: var(--blue); color: #fff; }
+
   /* Outline: the quieter second button beside a blue one (navy text in a thin navy ring) */
   .r3-btn-outline { background: transparent; color: var(--navy); box-shadow: inset 0 0 0 1.5px rgba(7, 26, 61, 0.24); }
   .r3-btn-outline .r3-btn-dot { background: var(--navy); color: #fff; }

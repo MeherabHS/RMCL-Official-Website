@@ -122,7 +122,7 @@ export default function Header() {
           )}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className={`flex items-center gap-3 ${light ? 'r3-on-blue' : ''}`}>
           <Link href="/contact" className={`r3-btn hidden min-h-[44px] text-[15px] sm:inline-flex ${light ? 'r3-btn-light' : 'r3-btn-blue'}`}>
             Start a project
             <span className="r3-btn-dot !h-7 !w-7" aria-hidden>
@@ -143,7 +143,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <div id="r3-menu" className="fixed inset-0 top-[76px] z-40 flex flex-col bg-[#1E90FF] lg:hidden">
+        <div id="r3-menu" className="r3-on-blue fixed inset-0 top-[76px] z-40 flex flex-col bg-[#1E90FF] lg:hidden">
           {/* Scrolls when the services list is open on a short phone; "safe" centring never clips the top */}
           <nav aria-label="Mobile" className="r3-wrap flex flex-1 flex-col justify-center-safe gap-2 overflow-y-auto py-6">
             {LINKS.map((l) => {

@@ -76,7 +76,7 @@ export default function Sectors() {
 
   return (
     // overflow-clip (not hidden): crops the globe without breaking the sticky photo below
-    <section id="sectors" aria-labelledby="r3-sectors-title" className="relative scroll-mt-20 overflow-clip bg-[#1E90FF] text-white">
+    <section id="sectors" aria-labelledby="r3-sectors-title" className="r3-on-blue relative scroll-mt-20 overflow-clip bg-[#1E90FF] text-white">
       {/* RMCL globe, pinned on screen while the sectors scroll past (like the photo), then leaves with the section.
           The absolute layer spans the whole section; the sticky child inside it holds the globe in the viewport. */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
