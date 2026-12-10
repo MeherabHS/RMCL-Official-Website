@@ -98,7 +98,8 @@
     transition: background-size 280ms var(--ease);
     padding-bottom: 3px;
   }
-  .r3-link:hover, .r3-link:focus-visible { background-size: 100% 2px; }
+  /* Hover, keyboard focus, and the active page / homepage section in the header (aria-current) */
+  .r3-link:hover, .r3-link:focus-visible, .r3-link[aria-current] { background-size: 100% 2px; }
   
   
   /* Photo zoom inside its frame */

@@ -179,7 +179,7 @@ export default function HeroSection({
                     style={{ color: '#001F3F' }}
                   />
                   <span
-                    className="text-[11px] tracking-[0.14em] uppercase font-bold mt-1.5"
+                    className="text-[12px] tracking-[0.12em] uppercase font-bold mt-1.5"
                     style={{ color: '#001F3F' }}
                   >
                     {label}

@@ -3,6 +3,7 @@ import Link from './r3-link'
 import { ArrowRight } from 'lucide-react'
 import { homepageServices } from '@/lib/homepage-services-data'
 import { P, type Photo } from './photos'
+import { SERVICE_HREF as HREF, SERVICE_SHORT as SHORT } from './service-links'
 
 /** One relevant photograph per service (general images only, never a project report cover). */
 const PHOTO: Record<string, Photo> = {
@@ -14,28 +15,6 @@ const PHOTO: Record<string, Photo> = {
   'policy-strategic': P.consultation,
   'digital-ict': P.digital,
   'baseline-assessments': P.focusGroupVillage,
-}
-
-const HREF: Record<string, string> = {
-  research: '/services/research',
-  'technical-assistance': '/services/technical-assistance-project-management',
-  'training-capacity': '/services/training-capacity-development',
-  'monitoring-evaluation': '/services/monitoring-evaluation',
-  'data-analytics': '/services/data-analytics-reporting',
-  'policy-strategic': '/services/policy-development-strategic-advisory',
-  'digital-ict': '/services/digital-transformation-ict-solutions',
-  'baseline-assessments': '/service-lines/baseline-assessments',
-}
-
-const SHORT: Record<string, string> = {
-  research: 'Research',
-  'technical-assistance': 'Technical assistance',
-  'training-capacity': 'Training & capacity',
-  'monitoring-evaluation': 'Monitoring & evaluation',
-  'data-analytics': 'Data analytics',
-  'policy-strategic': 'Policy & strategy',
-  'digital-ict': 'Digital & ICT',
-  'baseline-assessments': 'Baseline to endline',
 }
 
 /** The eight services as rows, each with its own photograph. */
