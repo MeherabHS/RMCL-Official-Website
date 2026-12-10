@@ -146,13 +146,15 @@ export default function HeroSection({
               className={`${mounted ? 'rmcl-reveal' : ''} mb-12`}
               style={mounted ? { animationDelay: '0.70s' } : {}}
             >
-              {/* Solid brand blue; on hover a navy wave rises through it (.r3-liquid in components/preview3/r3.css) */}
+              {/* Points to the team, not contact: the header's "Start a project" already goes to /contact on every
+                  page, and buyers judge consultancies on their people first. Solid brand blue; on hover a navy
+                  wave rises through it (.r3-liquid in components/preview3/r3.css) */}
               <Link
-                href="/contact"
+                href="/team"
                 className="r3-liquid group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl
                            font-semibold text-[14px] tracking-wide text-white bg-[#1E90FF]"
               >
-                Commence Consultation
+                Meet our team
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform duration-150" />
               </Link>
             </div>
