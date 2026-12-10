@@ -156,8 +156,37 @@
   @keyframes r3-reveal-zoom { to { transform: scale(60); } }
   @keyframes r3-reveal-done { to { visibility: hidden; } }
 
+  /* Water-fill status digits (components/preview3/water-fill.tsx): water rises to --wf-y, then bobs; waves drift */
+  .r3-wf-water {
+    transform: translateY(var(--wf-y));
+    animation: r3-wf-rise 2.6s cubic-bezier(0.22, 0.8, 0.24, 1) both, r3-wf-bob 4.5s ease-in-out 2.6s infinite;
+  }
+  .r3-wf-wave { animation: r3-wf-flow 3.4s linear infinite; }
+  .r3-wf-wave-back { opacity: 0.75; animation-duration: 5.5s; animation-direction: reverse; }
+  @keyframes r3-wf-rise { from { transform: translateY(240px); } }
+  @keyframes r3-wf-bob {
+    0%, 100% { transform: translateY(var(--wf-y)); }
+    50% { transform: translateY(calc(var(--wf-y) + 6px)); }
+  }
+  @keyframes r3-wf-flow { to { transform: translateX(-640px); } }
+
+  /* FAQ dropdowns (components/preview3/faq.tsx): native <details>; the height animates where the browser can */
+  .r3-faq { interpolate-size: allow-keywords; }
+  .r3-faq summary { list-style: none; }
+  .r3-faq summary::-webkit-details-marker { display: none; }
+  .r3-faq::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 0.35s var(--ease), content-visibility 0.35s allow-discrete;
+  }
+  .r3-faq[open]::details-content { block-size: auto; }
+  .r3-faq-icon { transition: transform 0.3s var(--ease), background-color 0.2s, color 0.2s; }
+  .r3-faq[open] .r3-faq-icon { transform: rotate(45deg); background: var(--blue); color: #fff; border-color: var(--blue); }
+
   @media (prefers-reduced-motion: reduce) {
     .r3-reveal { display: none; }
+    .r3-wf-water, .r3-wf-wave { animation: none; }
+    .r3-faq::details-content, .r3-faq-icon { transition: none; }
     .r3-marquee, .r3-globe, .r3-globe-tile { animation: none; }
     .r3-btn, .r3-btn .r3-btn-dot, .r3-zoom-frame img, .r3-lift, .r3-case .r3-case-arrow { transition: none; }
     .r3-btn:hover, .r3-lift:hover { transform: none; }

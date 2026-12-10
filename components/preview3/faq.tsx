@@ -1,11 +1,12 @@
 import Link from '@/components/preview3/r3-link'
+import { Plus } from 'lucide-react'
 import { JsonLd } from '@/lib/jsonld'
 import { Accent, Section, SectionHead } from '@/components/preview3/ui'
 import type { Faq } from '@/components/preview3/pages/services/faqs'
 
 /**
- * Questions people search for, answered in full in the page text (not collapsed), with FAQPage data that
- * mirrors the visible text word for word. Used by the service pages and the homepage.
+ * Questions people search for, as dropdowns whose answers stay in the page HTML, with FAQPage data that
+ * mirrors that text word for word. Used by the homepage, service, contact, team and case-study pages.
  */
 export function FaqSection({ faqs, id }: { faqs: Faq[]; id: string }) {
   if (!faqs.length) return null
@@ -31,10 +32,20 @@ export function FaqSection({ faqs, id }: { faqs: Faq[]; id: string }) {
           />
         </div>
         <div className="border-t border-[#071A3D]">
-          {faqs.map((f) => (
-            <div key={f.q} className="border-b border-[#DBE3EF] py-7">
-              <h3 className="display text-[clamp(1.2rem,1.7vw,1.5rem)] font-semibold !leading-[1.25] text-[#071A3D]">{f.q}</h3>
-              <p className="mt-3 max-w-[62ch] text-[16px] leading-[1.7] text-[#5B6782]">
+          {faqs.map((f, i) => (
+            // Native dropdown: keyboard and screen-reader ready with no script, and the answer stays in the HTML
+            // (search engines read it; browser find-in-page opens it). The first one starts open.
+            <details key={f.q} open={i === 0} className="r3-faq border-b border-[#DBE3EF]">
+              <summary className="flex cursor-pointer items-start justify-between gap-6 py-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E90FF]">
+                <h3 className="display text-[clamp(1.15rem,1.6vw,1.4rem)] font-semibold !leading-[1.3] text-[#071A3D]">{f.q}</h3>
+                <span
+                  aria-hidden
+                  className="r3-faq-icon mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#071A3D]/15 text-[#071A3D]"
+                >
+                  <Plus className="h-4 w-4" />
+                </span>
+              </summary>
+              <p className="max-w-[62ch] pb-7 pr-14 text-[16px] leading-[1.7] text-[#5B6782]">
                 {f.a}
                 {f.link && (
                   <>
@@ -45,7 +56,7 @@ export function FaqSection({ faqs, id }: { faqs: Faq[]; id: string }) {
                   </>
                 )}
               </p>
-            </div>
+            </details>
           ))}
         </div>
       </div>
