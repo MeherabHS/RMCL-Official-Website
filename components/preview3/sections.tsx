@@ -220,7 +220,7 @@ export function SiteFooter() {
               <Image src="/assets/brand/rmcl-logo-white.png" alt="" width={1200} height={381} sizes="240px" className="h-auto w-[180px] md:w-[240px]" />
             </Link>
             <p className="max-w-[34ch] text-[15px] leading-relaxed">
-              Research, evaluation and technical assistance for public programmes in Bangladesh and Kenya.
+              Research, evaluation and technical assistance for public programmes in Bangladesh, Kenya and internationally.
             </p>
             {/* One shared address on small screens; desktop repeats it under each office */}
             <a href="mailto:info@rm-consultants.asia" className={`${tap} r3-link w-fit text-[15px] text-white lg:hidden`}>

@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react'
 import { MotionConfig } from 'motion/react'
 
-/** Honour the visitor's reduced-motion setting for every motion component in the previews. */
+/** Honour the visitor's reduced-motion setting for every motion component on the site. */
 export default function MotionRoot({ children }: { children: ReactNode }) {
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>
 }

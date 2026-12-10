@@ -1,12 +1,8 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
-import SiteChrome from '../components/blocks/site-chrome'
 import { inter } from '@/lib/fonts'
 import './globals.css'
 
-import Navigation from '../components/blocks/navigation'
-import Footer from '../components/blocks/footer'
-import GoToTopButton from '../components/blocks/go-to-top-button'
 import PerfErrorFilter from '../components/blocks/perf-error-filter'
 import GoogleAnalytics from '../components/GoogleAnalytics'
 import { JsonLd, officeNodes } from '@/lib/jsonld'
@@ -292,16 +288,8 @@ export default function RootLayout({
 
         <GoogleAnalytics />
         <PerfErrorFilter />
-        <SiteChrome>
-          <Navigation />
-        </SiteChrome>
-
+        {/* Header and footer come from app/(site)/layout.tsx; /admin brings its own */}
         {children}
-
-        <SiteChrome>
-          <Footer />
-          <GoToTopButton />
-        </SiteChrome>
       </body>
     </html>
   )

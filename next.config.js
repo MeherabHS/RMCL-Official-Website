@@ -63,6 +63,11 @@ const nextConfig = {
         destination: '/services/education-tvet-skills',
         permanent: true,
       },
+      // The redesign was previewed under /preview; links shared during review land on the live pages
+      { source: '/preview/r3', destination: '/', permanent: true },
+      { source: '/preview/r3/hero-original', destination: '/', permanent: true },
+      { source: '/preview/r3/:path*', destination: '/:path*', permanent: true },
+      { source: '/preview/:path*', destination: '/', permanent: true },
     ]
   },
 

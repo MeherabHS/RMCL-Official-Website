@@ -58,7 +58,7 @@ export default function Header() {
       }`}
     >
       <div className="r3-wrap flex h-[76px] items-center justify-between gap-6">
-        <Link href="/preview/r3" aria-label="RMCL home" className="relative block aspect-[1200/381] w-[140px] shrink-0 md:w-[168px]">
+        <Link href="/" aria-label="RMCL home" className="relative block aspect-[1200/381] w-[140px] shrink-0 md:w-[168px]">
           {/* Both logos stay mounted and cross-fade, so no request is cancelled when the header changes */}
           {/* All-white (reversed) logo over the blue hero: the colour logo's blue globe disappears into the blue */}
           <Image

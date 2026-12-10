@@ -1,5 +1,5 @@
 /**
- * Round 3 page building blocks, shared by every /preview/r3 page.
+ * Round 3 page building blocks, shared by every public page (app/(site)).
  * Server components; no client JS. Use these before writing page-specific markup.
  *
  * Tones: 'white' | 'paper' (#F4F7FB) | 'blue' (#1E90FF) | 'navy' (#071A3D).

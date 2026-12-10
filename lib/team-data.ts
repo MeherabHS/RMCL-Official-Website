@@ -1,4 +1,4 @@
-/** RMCL team, shared by the live team page (app/team) and the redesign (app/preview/r3/team). */
+/** RMCL team, shared by the team page (app/(site)/team) and the admin team preview. */
 
 export interface TeamMember {
   id: string

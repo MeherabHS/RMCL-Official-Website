@@ -5,7 +5,7 @@ import { CloseCta, PageHero, Section } from '@/components/preview3/ui'
 
 type Tile = { id: string; title: string; description: string; image: string; slug: string }
 
-/** Round 3 page for one CMS About tile; shared by /preview/r3/about/[slug] and the admin live preview. */
+/** Round 3 page for one CMS About tile; shared by /about/[slug] and the admin live preview. */
 export function R3AboutItem({ item, related }: { item: Tile; related: Tile[] }) {
   return (
     <>

@@ -1,6 +1,6 @@
 /**
  * Round 3 insight article: hero, body, related services and "More insights". Data in, markup out,
- * so the /preview/r3 page and the admin editor's live preview render exactly the same thing.
+ * so the public page and the admin editor's live preview render exactly the same thing.
  */
 import type { ReactNode } from 'react'
 import Image from 'next/image'

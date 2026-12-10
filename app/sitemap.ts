@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { siteUrl } from '@/lib/seo'
-import { getInsightPosts } from '@/lib/cms-data'
+import { getAboutItems, getInsightPosts } from '@/lib/cms-data'
 import { getAllServiceLineSlugs } from '@/lib/service-lines-data'
 import { getAllCaseStudySlugs } from '@/lib/case-studies-data'
 import { getAllServiceSlugs } from '@/lib/services-data'
@@ -9,7 +9,7 @@ import { getAllServiceSlugs } from '@/lib/services-data'
  * Date the site's page content was last revised (titles, descriptions and copy in lib/*-data.ts).
  * Bump it whenever that content changes; CMS insights use their own createdAt.
  */
-const CONTENT_UPDATED = new Date('2026-12-03')
+const CONTENT_UPDATED = new Date('2026-12-10')
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Dynamic practice-area service routes from lib/services-data.ts
@@ -39,6 +39,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: CONTENT_UPDATED,
       changeFrequency: 'monthly',
       priority: 0.6,
+    },
+    {
+      url: `${siteUrl}/insights`,
+      lastModified: CONTENT_UPDATED,
+      changeFrequency: 'weekly',
+      priority: 0.7,
     },
     {
       url: `${siteUrl}/case-studies`,
@@ -142,6 +148,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     }))
 
+  // CMS "About" pages (round 3 serves each at /about/<slug>)
+  const aboutRoutes: MetadataRoute.Sitemap = ((await getAboutItems()) ?? []).map((item) => ({
+    url: `${siteUrl}/about/${item.slug}`,
+    lastModified: CONTENT_UPDATED,
+    changeFrequency: 'monthly',
+    priority: 0.5,
+  }))
+
   const { insightsData } = await import('@/lib/insights-data')
 
   const staticInsightRoutes: MetadataRoute.Sitemap =
@@ -161,6 +175,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...caseStudyRoutes,
     ...staticInsightRoutes,
     ...cmsInsightRoutes,
+    ...aboutRoutes,
   ]
 
   return Array.from(

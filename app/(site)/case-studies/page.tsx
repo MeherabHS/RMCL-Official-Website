@@ -21,7 +21,7 @@ export const metadata: Metadata = r3Meta(
 const FEATURED = 'krishak-smart-card-policy-technical-assistance'
 
 /**
- * Our work in the round 1 publications structure (/preview/publications): a title band with the
+ * Our work in the publications structure from the first redesign round: a title band with the
  * logo's three stripes, one featured assignment (cover + study profile), then every other
  * assignment as a cover grid.
  */

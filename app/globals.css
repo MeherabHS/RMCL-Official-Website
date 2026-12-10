@@ -1,7 +1,5 @@
 @import "tailwindcss";
-/* Redesign design-system tokens (rm-* colours, fonts, type scale). */
-@import "./rmcl-tokens.css";
-/* Legacy v3 theme (shadcn tokens, brand colours) kept while old pages still exist. */
+/* Legacy v3 theme (shadcn tokens, brand colours): the admin panel and the UI kit in components/ui use it. */
 @config "../tailwind.config.js";
 
 /* ── RMCL Entrance Animations ─────────────────────────────────────────── */
