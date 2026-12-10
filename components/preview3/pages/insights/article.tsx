@@ -2,13 +2,15 @@
  * Round 3 insight article: hero, body, related services and "More insights". Data in, markup out,
  * so the public page and the admin editor's live preview render exactly the same thing.
  */
-import type { ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import Image from 'next/image'
 import { ArrowUpRight, FileDown } from 'lucide-react'
 import Link from '@/components/preview3/r3-link'
 import { CloseCta, PageHero, Section } from '@/components/preview3/ui'
 import type { Photo } from '@/components/preview3/photos'
 import { inline, parseMarkdown, type Block, type InsightItem } from './content'
+import ReportCover from '@/components/preview3/report-cover'
+import { factRows, type StudyFacts } from './study-facts'
 import { safeHref } from '@/lib/insight-format'
 import type { Insight } from '@/types'
 
@@ -150,6 +152,10 @@ export type R3InsightArticleProps = {
   summary: string
   label: string
   photo: Photo
+  /** The post's report cover (CMS image): shown whole as a portrait report in the hero, instead of `photo` */
+  cover?: string | null
+  /** "Study at a glance" facts (./study-facts.ts), shown above the body */
+  facts?: StudyFacts
   /** CMS body (Markdown subset); omit for static insights */
   content?: string
   staticInsight?: Insight
@@ -157,7 +163,7 @@ export type R3InsightArticleProps = {
   more: InsightItem[]
 }
 
-export function R3InsightArticle({ title, summary, label, photo, content, staticInsight: st, services, more }: R3InsightArticleProps) {
+export function R3InsightArticle({ title, summary, label, photo, cover, facts, content, staticInsight: st, services, more }: R3InsightArticleProps) {
   return (
     <>
       <PageHero
@@ -165,12 +171,33 @@ export function R3InsightArticle({ title, summary, label, photo, content, static
         label={label}
         title={<span className="block max-w-[22ch] text-[clamp(2.1rem,4.2vw,4rem)]">{title}</span>}
         intro={summary}
-        photo={photo}
+        // A report cover is portrait and mostly text: shown whole as a document, never cropped like a photo
+        photo={cover ? undefined : photo}
+        aside={
+          cover ? (
+            <div className="mx-auto w-full max-w-[300px] lg:mr-0">
+              <ReportCover title={facts?.report ?? title} kind="Report" cover={cover} sizes="300px" priority />
+            </div>
+          ) : undefined
+        }
       />
 
       <Section>
         <div className="grid gap-16 lg:grid-cols-[minmax(0,46rem)_1fr] lg:gap-20">
           <article>
+            {facts && (
+              <div className="r3-glass rounded-[20px] p-7 md:p-9">
+                <h2 className="r3-label text-[#0B63CE]">Study at a glance</h2>
+                <dl className="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-[11rem_1fr]">
+                  {factRows(facts).map(([k, v]) => (
+                    <Fragment key={k}>
+                      <dt className="text-[13px] font-semibold uppercase tracking-[0.1em] text-[#5B6782] sm:pt-1">{k}</dt>
+                      <dd className="text-[17px] leading-[1.5] text-[#071A3D]">{v}</dd>
+                    </Fragment>
+                  ))}
+                </dl>
+              </div>
+            )}
             {content !== undefined ? (
               <CmsBody blocks={parseMarkdown(content)} />
             ) : st ? (

@@ -5,6 +5,7 @@
  * editor's draft, so the preview matches the site exactly. Under /admin, so proxy.ts guards it.
  */
 import { R3InsightArticle } from '@/components/preview3/pages/insights/article'
+import { STUDY_FACTS } from '@/components/preview3/pages/insights/study-facts'
 import { formatDate, relatedServices } from '@/components/preview3/pages/insights/content'
 import { P, isPlaceholderImage } from '@/components/preview3/photos'
 import { usePreviewDraft } from '@/components/admin/preview-pane'
@@ -23,7 +24,10 @@ export default function InsightPreviewFrame() {
       title={title}
       summary={summary}
       label={`Research Insight · ${formatDate(new Date())}`}
-      photo={isPlaceholderImage(draft.image) ? P.officeWall : { src: draft.image, alt: '' }}
+      // Same as the public page: the uploaded image is the report cover, shown whole in the hero
+      photo={P.officeWall}
+      cover={isPlaceholderImage(draft.image) ? null : draft.image}
+      facts={STUDY_FACTS[draft.slug]}
       content={draft.content}
       services={relatedServices(`${title} ${summary} ${draft.slug}`)}
       more={[]}

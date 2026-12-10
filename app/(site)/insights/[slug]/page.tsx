@@ -9,6 +9,7 @@ import { R3InsightArticle } from '@/components/preview3/pages/insights/article'
 import { P } from '@/components/preview3/photos'
 import { isPlaceholderImage } from '@/components/preview3/photos'
 import { formatDate, insightItems, relatedServices } from '@/components/preview3/pages/insights/content'
+import { STUDY_FACTS } from '@/components/preview3/pages/insights/study-facts'
 
 // Rendered once and kept until an admin save clears it (lib/cms-revalidate.ts), so visits cost no rendering.
 export const revalidate = false
@@ -40,7 +41,10 @@ export default async function InsightDetail({ params }: PageProps) {
   const summary = db ? db.summary : st!.summary
   const category = db ? 'Research Insight' : st!.category
   const date = db ? formatDate(db.createdAt) : null
-  const photo = db && !isPlaceholderImage(db.image) ? { src: db.image, alt: '' } : P.officeWall
+  // CMS post images are report covers: shown whole as a document (see R3InsightArticle), not as a photo
+  const cover = db && !isPlaceholderImage(db.image) ? db.image : null
+  const photo = P.officeWall
+  const facts = STUDY_FACTS[slug]
   const services = relatedServices(`${title} ${summary} ${slug}`)
 
   const posts = await getInsightPosts().catch(() => null)
@@ -59,8 +63,22 @@ export default async function InsightDetail({ params }: PageProps) {
             description: summary,
             url: `${siteUrl}/insights/${slug}`,
             ...(db ? { datePublished: new Date(db.createdAt).toISOString() } : {}),
+            ...(cover ? { image: `${siteUrl}${cover}` } : {}),
             author: { '@id': ORG_ID },
             publisher: { '@id': ORG_ID },
+            // The report the post summarises: who commissioned and funded it (facts from ./study-facts.ts)
+            ...(facts
+              ? {
+                  isBasedOn: {
+                    '@type': 'Report',
+                    name: facts.report,
+                    author: { '@id': ORG_ID },
+                    sponsor: { '@type': 'Organization', name: facts.commissionedBy },
+                    ...(facts.funder ? { funder: { '@type': 'Organization', name: facts.funder } } : {}),
+                    ...(cover ? { image: `${siteUrl}${cover}` } : {}),
+                  },
+                }
+              : {}),
           },
           breadcrumbJsonLd([
             ['Insights', '/insights'],
@@ -74,6 +92,8 @@ export default async function InsightDetail({ params }: PageProps) {
         summary={summary}
         label={date ? `${category} · ${date}` : category}
         photo={photo}
+        cover={cover}
+        facts={facts}
         content={db ? db.content : undefined}
         staticInsight={st ?? undefined}
         services={services}
