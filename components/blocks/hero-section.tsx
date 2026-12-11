@@ -8,6 +8,12 @@ import { DEFAULT_PARTNER_LOGO_SIZE_PX, partners } from '@/lib/partners-data'
 import { HOMEPAGE_STATS } from '@/lib/stats-data'
 import { StatCounter } from '@/components/ui/stat-counter'
 
+// Hero image mask (stretched to the box): the shape runs past the top and right edges so only the curved side gets the blur;
+// it sits ~3 blur radii inside the left and bottom edges, or the box cuts the fade off into a hard line
+const HERO_SHIELD_MASK = `url("data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><filter id='f' x='-20%' y='-20%' width='140%' height='140%'><feGaussianBlur stdDeviation='0.9'/></filter><path filter='url(#f)' d='M4,-10 H110 V97 H60 A56,32 0 0 1 4,65 Z'/></svg>`,
+)}")`
+
 // ── Marquee ───────────────────────────────────────────────────────────────────
 
 
@@ -190,30 +196,30 @@ export default function HeroSection({
           </div>
 
           {/* Right — architectural image */}
-          <div className={`relative w-full h-[45vh] lg:h-auto ${wide ? 'lg:w-[40%]' : 'lg:w-[45%]'} min-h-[45vh] lg:min-h-0 overflow-hidden`}>
+          {/* Half-shield mask: top and right stay square against the page edges, the left side curves down into the bottom-right corner, with a slight blurred fade along the curve */}
+          <div
+            // Stacked (below lg): a square, so the portrait photo shows the whole values wall, with a soft top fade since it sits mid-page.
+            // From xl, a negative margin pulls the image under the text column's right padding so the curve starts where the text ends (below xl it would cover the paragraph)
+            className={`relative w-full aspect-square max-h-[80vh] lg:aspect-auto lg:max-h-none lg:h-auto ${wide ? 'lg:w-[40%] xl:w-[45%]' : 'lg:w-[45%] xl:w-[50%]'} xl:-ml-[5%] overflow-hidden [--hero-top-fade:14%] lg:[--hero-top-fade:0%]`}
+            style={{
+              maskImage: `${HERO_SHIELD_MASK}, linear-gradient(to bottom, transparent, #000 var(--hero-top-fade))`,
+              WebkitMaskImage: `${HERO_SHIELD_MASK}, linear-gradient(to bottom, transparent, #000 var(--hero-top-fade))`,
+              maskSize: '100% 100%',
+              WebkitMaskSize: '100% 100%',
+              maskComposite: 'intersect',
+              WebkitMaskComposite: 'source-in',
+            }}
+          >
             <Image
               src="/assets/hero-bg-v2.jpeg"
               alt="Modern high-rise office towers — visual context for RMCL global management consulting"
               fill
               preload
               sizes="(max-width: 1024px) 100vw, 45vw"
-              className="object-cover"
+              // A little low: SUSTAINABILITY clears the bottom sweep, TRUST stays below the navbar.
+              // lg (narrow, tall box) crops the sides, so align right to keep the values words; from xl align left to keep the sign clear of the curve
+              className="object-cover object-[left_65%] lg:object-[right_65%] xl:object-[left_65%]"
               style={{ filter: 'brightness(0.90) saturate(0.70)' }}
-            />
-            {/* Left edge: blends image into white background */}
-            <div
-              className="absolute inset-y-0 left-0 w-32 pointer-events-none"
-              style={{ background: 'linear-gradient(to right, white, transparent)' }}
-            />
-            {/* Top edge on mobile */}
-            <div
-              className="absolute inset-x-0 top-0 h-10 pointer-events-none lg:hidden"
-              style={{ background: 'linear-gradient(to bottom, white, transparent)' }}
-            />
-            {/* Bottom edge: blends image into white (marquee / hero floor) — mirrors side fades */}
-            <div
-              className="absolute inset-x-0 bottom-0 h-32 pointer-events-none"
-              style={{ background: 'linear-gradient(to bottom, transparent, white)' }}
             />
           </div>
         </div>

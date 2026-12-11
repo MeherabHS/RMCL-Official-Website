@@ -34,8 +34,9 @@ export function FaqSection({ faqs, id }: { faqs: Faq[]; id: string }) {
         <div className="border-t border-[#071A3D]">
           {faqs.map((f, i) => (
             // Native dropdown: keyboard and screen-reader ready with no script, and the answer stays in the HTML
-            // (search engines read it; browser find-in-page opens it). The first one starts open.
-            <details key={f.q} open={i === 0} className="r3-faq border-b border-[#DBE3EF]">
+            // (search engines read it; browser find-in-page opens it). The first one starts open; the shared name
+            // makes the group exclusive, so opening one closes the others.
+            <details key={f.q} name={id} open={i === 0} className="r3-faq border-b border-[#DBE3EF]">
               <summary className="flex cursor-pointer items-start justify-between gap-6 py-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E90FF]">
                 <h3 className="display text-[clamp(1.15rem,1.6vw,1.4rem)] font-semibold !leading-[1.3] text-[#071A3D]">{f.q}</h3>
                 <span
