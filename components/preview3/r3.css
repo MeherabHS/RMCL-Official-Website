@@ -126,7 +126,11 @@
   
   /* RMCL globe decoration (components/preview3/globe.tsx): faint tiles that brighten in turn, slow drift */
   .r3-globe { animation: r3-globe-drift 24s ease-in-out infinite; transform-origin: 70% 50%; }
-  .r3-globe-tile { opacity: 0.55; animation: r3-globe-tile 6s ease-in-out infinite; }
+  .r3-globe-tile { opacity: 0.55; }
+  /* Twinkle only on large screens with a mouse: each tile change redraws the globe, forever, which phones feel */
+  @media (min-width: 1024px) and (hover: hover) {
+    .r3-globe-tile { animation: r3-globe-tile 6s ease-in-out infinite; }
+  }
   @keyframes r3-globe-drift {
     0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
     50% { transform: translate3d(-10px, 14px, 0) rotate(-3deg); }
@@ -144,15 +148,16 @@
     height: 100%;
     z-index: 100;
     pointer-events: none;
-    animation: r3-reveal-done 0s linear 2.3s forwards;
+    /* The zoom scales this element itself: composited on the GPU, never redrawn (see hero-reveal.tsx) */
+    transform-origin: 50% 50%;
+    will-change: transform;
+    animation:
+      r3-reveal-zoom 1.15s cubic-bezier(0.83, 0, 0.17, 1) 1.1s forwards,
+      r3-reveal-done 0s linear 2.3s forwards;
   }
+  html[data-reveal-seen] .r3-reveal { display: none; }
   /* Mask paths: white keeps the blue, black cuts a window; per-tile delay is inline */
   .r3-reveal-tile { fill: #000; animation: r3-reveal-tile 0.35s var(--ease) both; }
-  .r3-reveal-zoom {
-    /* Centre of the largest tile, in globe units; scale 60 covers even a 21:9 screen from there */
-    transform-origin: 289px 318px;
-    animation: r3-reveal-zoom 1.15s cubic-bezier(0.83, 0, 0.17, 1) 1.1s forwards;
-  }
   @keyframes r3-reveal-tile { from { fill: #fff; } }
   @keyframes r3-reveal-zoom { to { transform: scale(60); } }
   @keyframes r3-reveal-done { to { visibility: hidden; } }
@@ -203,8 +208,10 @@
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5 V10 H0 Z'/%3E%3C/svg%3E") 0 0 / 40px 10px repeat-x, linear-gradient(#000, #000) 0 9px / 100% 100% no-repeat;
     /* Even ease over 0.9s so the wave is seen travelling up through the button, not jumping to full */
     transition: transform 0.9s cubic-bezier(0.45, 0, 0.25, 1);
-    animation: r3-liquid-drift 1.6s linear infinite;
+    animation: r3-liquid-drift 1.6s linear infinite paused;
   }
+  /* The wave drifts only while it is showing; running it forever on every button kept phones repainting */
+  :is(.r3-btn, .r3-liquid):not(:disabled):is(:hover, :focus-visible)::before { animation-play-state: running; }
   :is(.r3-btn, .r3-liquid):not(:disabled):is(:hover, :focus-visible)::before { transform: translateY(-100%); }
   :is(.r3-btn, .r3-liquid):not(:disabled):is(:hover, :focus-visible) { color: var(--liquid-ink); }
   .r3-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }

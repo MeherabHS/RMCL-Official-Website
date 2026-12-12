@@ -85,7 +85,11 @@ export default function Header() {
       <div
         aria-hidden
         className={`absolute inset-x-0 top-0 -z-10 h-[76px] transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
-          solid && !open ? 'bg-white/55 backdrop-blur-2xl backdrop-saturate-[1.8] shadow-[inset_0_-1px_0_rgba(255,255,255,0.7),0_8px_24px_-14px_rgba(7,26,61,0.25)]' : 'bg-transparent'
+          open
+            ? 'bg-[#1E90FF]'
+            : solid
+              ? 'bg-white/95 shadow-[0_8px_24px_-14px_rgba(7,26,61,0.25)] lg:bg-white/55 lg:backdrop-blur-2xl lg:backdrop-saturate-[1.8] lg:shadow-[inset_0_-1px_0_rgba(255,255,255,0.7),0_8px_24px_-14px_rgba(7,26,61,0.25)]'
+              : 'bg-transparent'
         }`}
       />
       <div className="r3-wrap flex h-[76px] items-center justify-between gap-6">

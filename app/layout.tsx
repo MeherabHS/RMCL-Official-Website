@@ -268,6 +268,8 @@ export default function RootLayout({
       // Lets Next switch smooth scroll off during route changes; without it page navigations stop part-way down the new page
       data-scroll-behavior="smooth"
       className={`${inter.className} ${inter.variable} scroll-smooth scroll-pt-28 md:scroll-pt-32`}
+      // HeroReveal's inline script may set data-reveal-seen on <html> before React hydrates
+      suppressHydrationWarning
     >
       <body style={{ margin: 0, padding: 0 }}>
         {/* Plain JSON-LD in the server HTML so every crawler (not only JS-rendering ones) reads it. */}
